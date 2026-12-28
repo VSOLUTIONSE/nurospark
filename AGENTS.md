@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 - Keep the redesigned marketing homepage in the existing TanStack Start route; preserve Nurospark's external operational destinations until a separate migration is requested, so enquiries and service flows remain with the existing business.
 - Define all visual colors and typography as semantic tokens in src/styles.css, so the editorial identity remains consistent.
+- Scroll-linked motion uses `motion/react`; entrance reveals use CSS driven by one IntersectionObserver in the homepage route (`data-reveal`), so content stays visible without scripts and under reduced motion.

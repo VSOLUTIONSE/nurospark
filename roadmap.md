@@ -1,9 +1,7 @@
 # Nurospark redesign
 
-- [x] Review Nurospark and the supplied creative directive.
-- [x] Research Framer and Awwwards references and compare three directions.
-- [x] Create the reference-led homepage with an original visual system.
-- [x] Preserve course, counselling, assessment and enquiry destinations.
-- [x] Verify desktop, mobile and the main visitor journey.
-- [x] Confirm equal learning and counselling entry points.
-- [x] Give learning and counselling equal emphasis in the opening composition.
+- [x] Second pass: rebuild the homepage with typography measured from Framer, Awwwards and A1 Gallery references.
+- [x] Add photography, distinct sections and visible motion.
+- [x] Verify desktop, mobile and both visitor journeys.
+- [ ] Rebuild Courses, Counsellors, About, Assessments and Contact in the new look. Waiting on the owner's answer about which pages to include.
+- [ ] Replace the illustrative photographs with Nurospark's own. Waiting on photographs from the owner.

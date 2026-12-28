@@ -1,23 +1,34 @@
-# Nurospark art direction
+# Nurospark art direction (second pass)
 
-## Research and comparison
-Business source: http://www.nurospark.com/. Reviewed its current content and screenshot.
-Reference sources: https://www.framer.com/gallery/ and https://www.awwwards.com/websites/health-fitness/. Also inspected https://privatebarbershop.ca/ and https://www.awwwards.com/sites/elune-womens-health-app-concept, both found in the named galleries.
-Extract principles only: the barbershop's editorial type, contextual photography and explicit next step; ELUNE's warm paper contrast and human serif typography. Do not copy their layouts or business content.
+## What was rejected
+The first pass (Cormorant Garamond with DM Sans, cream, forest green, terracotta, little imagery, almost no motion) was rejected by the owner. Do not return to it.
 
-Three directions considered before implementation:
-- Warm learning editorial: cream, forest ink, terracotta, serif/sans contrast, asymmetric photography, learning content arranged like a prospectus. Strongest fit for approachable practical psychology education.
-- Structured academic: white, botanical green, compact sans typography, curriculum-first composition. Clear but risks repeating the existing institutional visual identity.
-- Cinematic human stories: oversized photography and sparse overlay typography. Memorable but delays curriculum clarity and competes with the training decision.
+## References inspected and what was measured
+All found through the galleries the owner named. Fonts and sizes were read from the live pages, not recalled.
+- drjoyce.co (Framer gallery, A1 Gallery): Geist 300 display at 64px, tracking -0.045em, leading 1.02; Geist 400 at 14px for text; Geist Mono uppercase for row labels. A "Science & Spirit" split around one giant ampersand. Grey sentences with key phrases in ink.
+- leandra-isler.ch (A1 Gallery, health): one grotesk at very large sizes, tracking -0.045em, leading 0.9; a 51px statement paragraph whose words resolve as you scroll; a full-bleed film still; hairline rules.
+- mavehealth.com (Awwwards, health): two-tone headlines (ink plus a dimmed phrase); warm off-white with near-black; one large rounded media block under the headline.
+Principles taken, layouts not copied.
 
-Selected: warm learning editorial. The user chose equal learning and counselling paths. The homepage primary goal is choosing the right path; two separated intent blocks lead to the relevant existing destinations. Assessment remains a lower-page alternative.
+## Directions compared
+- Split grotesk (chosen as the base): a light grotesk, hairline lists and a giant ampersand map directly onto Nurospark's two equal paths, learning and counselling.
+- Cinematic sand: huge type over film stills. Used for the opening photograph and the quote band, not as the whole system.
+- Warm product: two-tone headlines and big media. Used for headings and the opening media block.
 
-## Tokens and composition
-Warm cream page; deep forest green text and dark curriculum section; terracotta action buttons; pale peach image field and assessment section. Cormorant Garamond display and DM Sans body. 8px spacing rhythm with 24, 40, 64, 96px structural spacing. Mostly square controls, 4px buttons, 2px image corners. No floating badges, pills, decorative numbering, diagonal arrows, generic cards, eyebrow labels, em dashes, invented trust metrics or gradients.
-Opening: compact navigation, asymmetric editorial headline and two clearly separated learning and counselling intent blocks, grounded photography sourced from Nurospark. Learning proof uses delivery details rather than unsupported credentials. Curriculum is an open two-column syllabus, not a feature grid. Faculty and quote content come from the original site. Enquiry links lead to the existing Nurospark contact page; no fake submission UI.
-Motion: one gentle opening image reveal, deliberate underline navigation, accessible native disclosure expansion. Reduced motion disables entrance effects and smooth scrolling.
-Mobile: independent stacked composition, 48px display type, full-width image, accessible expanding menu, single-column syllabus.
+## Tokens
+- Type: Geist 300 for display (tracking -0.045em to -0.05em, leading 0.92 to 1.04), Geist 400 for text (16px, 14px rows), Geist 500 for buttons, Geist Mono 11px uppercase for data labels only. Headings are two-tone: ink, then a dimmed second phrase.
+- Colour: bone paper, near-black green ink, the logo's green as the single accent (hover and focus), a pale sage surface, a night green for dark sections. All defined in src/styles.css.
+- Shape: 14px on photographs, 8px on buttons, hairline rules instead of cards.
+- No eyebrow labels, em dashes, decorative numbering, diagonal arrows, floating dots, gradient blobs, glass panels or invented metrics.
 
-## Quality review
-Desktop and 390px mobile browser checks passed for both intent anchors, course and counselling destination URLs, FAQ expansion, mobile menu selection and Escape dismissal. No horizontal mobile overflow after correcting display line breaks. Existing routing test passed. Latest platform compilation check passed.
-AI Slop Score: 1/10; Distinctiveness Score: 8/10. Product-specific typography, asymmetric source photography, equal intent panels and open syllabus avoid default SaaS rhythm. Trade-off: operational course, counselling, assessment and enquiry pages remain on Nurospark; their transactions and submissions were not exercised. No measured conversion improvement is claimed.
+## Sections
+Opening headline with two equal entry rows, expanding photograph, scroll-read statement, Learn & Be heard split, pinned sideways "how you learn" band, curriculum with photograph, full-bleed student quote, counsellors, assessments with photograph, questions, closing and footer wordmark.
+
+## Motion
+Each section moves differently: masked line rise on headings, photograph that widens as you scroll, words that darken with scroll, a rotating ampersand, a pinned band that travels sideways, curtain reveals on photographs, staggered rows, parallax on the quote photograph, header that hides going down and returns going up, button fill and arrow shifts. Reduced motion switches all of it off and content stays visible.
+
+## Imagery
+Opening, learning, room and group photographs are generated illustrations, not photographs of Nurospark's premises, staff or students. Counsellor portraits, names, roles, experience and languages, the student quote, modules and contact details come from nurospark.com.
+
+## Review
+Desktop 1280 and mobile 390 browser checks passed: fonts load as Geist, both entry rows reach their sections, course and counsellor links point to nurospark.com, the statement, pinned band, reveals, questions, hiding header and mobile menu behave, and there is no sideways overflow. Course, counsellor, assessment and contact pages remain on nurospark.com and were not exercised.
