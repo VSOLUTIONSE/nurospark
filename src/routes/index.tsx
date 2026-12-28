@@ -1,15 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight, Menu, Plus, X, Phone, Mail } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowRight, Plus } from "lucide-react";
 import heroPhoto from "../assets/ns-hero.webp.asset.json";
 import learnPhoto from "../assets/ns-learn.webp.asset.json";
 import roomPhoto from "../assets/ns-room.webp.asset.json";
 import groupPhoto from "../assets/ns-group.webp.asset.json";
-import logo from "../assets/nurospark-logo.png.asset.json";
-import kriti from "../assets/kriti-kamal.jpeg.asset.json";
-import varnica from "../assets/varnica-kotnala-singh.jpg.asset.json";
-import manish from "../assets/manish-arora.jpg.asset.json";
+import { ExpandingPhoto, Ln, ScrollWords, useReveal } from "../components/site";
+import { methods, people, site } from "../lib/nurospark";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,8 +23,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const site = "https://www.nurospark.com";
-
 const learnRows: [string, string][] = [
   ["Basics to advanced counselling skills", "All levels"],
   ["Live interactive classes", "Live"],
@@ -41,13 +37,6 @@ const supportRows: [string, string][] = [
   ["Anxiety, panic and stress", "Hindi · English"],
   ["Child and adolescent mental health", "Hindi · English"],
 ];
-const methods: [string, string][] = [
-  ["Practical learning", "Every lesson is grounded in real-world application and case studies you can use straight away."],
-  ["Real-life case discussions", "Analyse genuine scenarios and learn to handle complex emotional situations with confidence and empathy."],
-  ["Live interactive classes", "Work directly with instructors in live sessions. Ask questions, practise skills and grow in real time."],
-  ["Internship and practice", "Build hands-on experience through curated internship programs that add to your professional portfolio."],
-  ["Indian context", "A curriculum designed around Indian cultural dynamics, because psychology is tied to context and culture."],
-];
 const modules = ["Foundations of Psychology", "Depression, Anxiety & Stress Management", "Relationship & Family Counselling", "Child Psychology & Parenting", "Behavioral & Emotional Therapy Techniques", "Live Case Handling & Practical Sessions"];
 const audiences: [string, string][] = [
   ["Students", "Exploring psychology as a career and wanting a practical head start."],
@@ -55,58 +44,13 @@ const audiences: [string, string][] = [
   ["Career restarters", "Returning to work with a skill that creates real impact."],
   ["Mental health enthusiasts", "Passionate about mental health and helping others heal."],
 ];
-const people = [
-  { name: "Kriti Kamal", role: "Counselling Psychologist", meta: "10 yrs · Hindi, English, Punjabi", focus: "Relationship and couple counselling, emotional wellness and personal growth", src: kriti.url, pos: "50% 20%" },
-  { name: "Varnica Kotnala Singh", role: "Clinical Psychologist", meta: "7 yrs · Hindi, English", focus: "CBT, trauma therapy, child development and adolescent mental health", src: varnica.url, pos: "50% 20%" },
-  { name: "Manish Arora", role: "Trauma & PTSD Specialist", meta: "10 yrs · Hindi, English", focus: "Trauma recovery, panic disorders, anxiety and emotional regulation", src: manish.url, pos: "50% 15%" },
-];
 const faqs: [string, string][] = [
   ["Do I need a psychology background to learn?", "No. The program is designed for beginners, including students, working professionals and people restarting their careers. You can begin without prior psychology knowledge."],
   ["Can I learn alongside a full-time job?", "The program is designed to be flexible. Live class recordings are available so you can balance learning with your existing commitments. Ask the team about the schedule for your chosen course."],
   ["What does the learning experience include?", "The program combines psychology foundations, real-life case discussions, live interactive sessions and practical counselling skills. Certification is provided after the relevant modules and assessments are completed."],
-  ["How do I find a counsellor?", "Visit the counsellor directory, explore the professionals and their areas of support, and view a profile to take the next step. You can also contact Nurospark's team for guidance."],
+  ["How do I find a counsellor?", "Open the Counselling page, explore the professionals and their areas of support, and view a profile to take the next step. You can also contact Nurospark's team for guidance."],
   ["Where can I find course fees and session details?", "Contact the Nurospark team for the fee structure, upcoming course schedules and counselling session information. They can help you understand the options before you decide."],
 ];
-const navLinks: [string, string][] = [["Learn", "#learn"], ["Counselling", "#counselling"], ["Curriculum", "#curriculum"], ["Counsellors", "#team"], ["FAQs", "#questions"]];
-
-/** One masked line of a heading; slides up from behind its own baseline. */
-function Ln({ children }: { children: ReactNode }) {
-  return <span className="ln"><span>{children}</span></span>;
-}
-
-function Word({ progress, range, children }: { progress: MotionValue<number>; range: [number, number]; children: string }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
-  return <motion.span style={{ opacity }}>{children} </motion.span>;
-}
-
-/** Paragraph whose words darken one by one as the reader scrolls through it. */
-function ScrollWords({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.45"] });
-  const words = text.split(" ");
-  return (
-    <p ref={ref} className="statement-text">
-      {reduced ? text : words.map((word, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{word}</Word>)}
-    </p>
-  );
-}
-
-function HeroMedia() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.12"] });
-  const clipPath = useTransform(scrollYProgress, [0, 1], ["inset(0% 5% 0% 5% round 14px)", "inset(0% 0% 0% 0% round 0px)"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
-  return (
-    <div ref={ref} className="hero-media">
-      <motion.div className="hero-media-frame" style={{ clipPath }}>
-        <motion.img style={{ scale }} src={heroPhoto.url} width={1792} height={1008} fetchPriority="high" alt="A counsellor listening closely to a client in a sunlit room" />
-        <div className="hero-media-caption"><span>Learn to listen</span><span>Or be listened to</span></div>
-      </motion.div>
-    </div>
-  );
-}
-
 function Ampersand() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -176,42 +120,8 @@ function QuoteBand() {
 }
 
 function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (now) => {
-    const before = scrollY.getPrevious() ?? 0;
-    setScrolled(now > 24);
-    setHidden(now > 160 && now > before && !menuOpen);
-  });
-  useEffect(() => {
-    setHydrated(true);
-    function close(event: KeyboardEvent) { if (event.key === "Escape") setMenuOpen(false); }
-    document.addEventListener("keydown", close);
-    // Entrance reveals: anything already on screen is shown at once, the rest as it arrives.
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
-    }, { rootMargin: "0px 0px -12% 0px" });
-    for (const item of items) {
-      if (item.getBoundingClientRect().top < window.innerHeight * 0.88) item.classList.add("is-in"); else observer.observe(item);
-    }
-    document.documentElement.classList.add("reveal-ready");
-    return () => { document.removeEventListener("keydown", close); observer.disconnect(); };
-  }, []);
-
-  return <>
-    <a className="skip-link" href="#main">Skip to content</a>
-    <header className="header" data-hidden={hidden} data-scrolled={scrolled}>
-      <a href="#" className="brand" aria-label="Nurospark home"><img src={logo.url} alt="Nurospark" width={1600} height={450} /></a>
-      <nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-      <a className="header-contact" href={`${site}/contact-us`}>Talk to us <ArrowRight size={15} /></a>
-      {hydrated && <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>}
-      {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navLinks.map(([label, href]) => <a key={href} onClick={() => setMenuOpen(false)} href={href}>{label}</a>)}<a href={`${site}/contact-us`}>Talk to us</a></nav>}
-    </header>
-
+  useReveal();
+  return (
     <main id="main">
       <section className="hero wrap">
         <h1><Ln>Understand <br className="m-br" />minds.</Ln><Ln><span className="dim">Change <br className="m-br" />lives.</span></Ln></h1>
@@ -223,7 +133,7 @@ function Home() {
           </div>
         </div>
       </section>
-      <HeroMedia />
+      <ExpandingPhoto src={heroPhoto.url} position="35% 30%" alt="A counsellor listening closely to a client in a sunlit room" captions={["Learn to listen", "Or be listened to"]} />
 
       <section className="statement wrap">
         <ScrollWords text="At Nurospark you don’t just learn theory. You learn how to actually help people: to understand human behaviour deeply, practise counselling step by step, and build the confidence to guide others. And when you need support yourself, someone here is ready to listen." />
@@ -234,14 +144,14 @@ function Home() {
           <h2>Learn</h2>
           <ul className="rows">{learnRows.map(([label, tag]) => <li key={label}><span>{label}</span><small>{tag}</small></li>)}</ul>
           <p className="duo-note">Designed for beginners. No psychology background needed.</p>
-          <div className="duo-actions"><a className="btn" href={`${site}/courses`}><span>Explore psychology courses</span><ArrowRight size={17} /></a><a className="link" href={`${site}/contact-us`}>Ask about courses and fees</a></div>
+          <div className="duo-actions"><Link className="btn" to="/courses"><span>Explore psychology courses</span><ArrowRight size={17} /></Link><Link className="link" to="/contact">Ask about courses and fees</Link></div>
         </article>
         <Ampersand />
         <article id="counselling" className="duo-col" data-reveal="rows">
           <h2>Be heard</h2>
           <ul className="rows">{supportRows.map(([label, tag]) => <li key={label}><span>{label}</span><small>{tag}</small></li>)}</ul>
           <p className="duo-note">Confidential sessions, online or in person, on your schedule.</p>
-          <div className="duo-actions"><a className="btn" href={`${site}/counsellors`}><span>Find your counsellor</span><ArrowRight size={17} /></a><a className="link" href={`${site}/contact-us`}>Talk to our team about support</a></div>
+          <div className="duo-actions"><Link className="btn" to="/counsellors"><span>Find your counsellor</span><ArrowRight size={17} /></Link><Link className="link" to="/contact">Talk to our team about support</Link></div>
         </article>
       </section>
 
@@ -256,7 +166,7 @@ function Home() {
             <h3>This program is for you if you are</h3>
             <dl>{audiences.map(([who, why]) => <div key={who}><dt>{who}</dt><dd>{why}</dd></div>)}</dl>
           </div>
-          <a className="btn" href={`${site}/courses`}><span>See all courses</span><ArrowRight size={17} /></a>
+          <Link className="btn" to="/courses"><span>See all courses</span><ArrowRight size={17} /></Link>
         </div>
       </section>
 
@@ -268,12 +178,12 @@ function Home() {
           <p>Faculty and counsellors across clinical, counselling and child psychology. Read a profile, then book when you are ready.</p>
         </div>
         <ul className="people">
-          {people.map((person) => <li key={person.name} data-reveal="clip">
+          {people.map((person) => <li key={person.name} data-reveal="clip"><a href={person.href}>
             <div className="portrait"><img src={person.src} style={{ objectPosition: person.pos }} loading="lazy" width={600} height={750} alt={`${person.name}, ${person.role} at Nurospark`} /></div>
             <h3>{person.name}</h3><p>{person.role}</p><small>{person.meta}</small><p className="focus">{person.focus}</p>
-          </li>)}
+          </a></li>)}
         </ul>
-        <a className="link" href={`${site}/counsellors`}>Meet all counselling professionals <ArrowRight size={16} /></a>
+        <Link className="link" to="/counsellors">Meet all counselling professionals <ArrowRight size={16} /></Link>
       </section>
 
       <section className="assess">
@@ -282,7 +192,7 @@ function Home() {
           <h2 data-reveal="lines"><Ln>Not sure where</Ln><Ln>to begin?</Ln><Ln><span className="dim">Start with a question.</span></Ln></h2>
           <p>Short assessments can help you reflect on how you are feeling, or on which psychology path may suit you.</p>
           <div className="assess-links" data-reveal="rows">
-            <a href={`${site}/assessment`}><span>Explore mental health assessments</span><ArrowRight size={18} /></a>
+            <Link to="/assessments"><span>Explore mental health assessments</span><ArrowRight size={18} /></Link>
             <a href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span><ArrowRight size={18} /></a>
           </div>
           <small>A starting point for reflection, not a clinical diagnosis.</small>
@@ -295,18 +205,5 @@ function Home() {
       </section>
     </main>
 
-    <footer className="footer">
-      <div className="wrap closing">
-        <h2 data-reveal="lines"><Ln>Your next chapter,</Ln><Ln><span className="dim">on your terms.</span></Ln></h2>
-        <div><p>Tell us whether you want to study or to talk to someone. We will point you to the right next step.</p><a className="btn btn-light" href={`${site}/contact-us`}><span>Start a conversation</span><ArrowRight size={17} /></a></div>
-      </div>
-      <div className="wrap footer-grid">
-        <div><h3>Find your path</h3><a href={`${site}/courses`}>Psychology courses</a><a href={`${site}/counsellors`}>Counselling support</a><a href={`${site}/assessment`}>Mental health assessments</a></div>
-        <div><h3>Nurospark</h3><a href={`${site}/about-us`}>About us</a><a href={`${site}/blogs`}>Insights and articles</a><a href="#questions">Questions</a></div>
-        <div><h3>Contact</h3><a href="mailto:wecare@nurospark.com"><Mail size={14} />wecare@nurospark.com</a><a href="tel:+919220391856"><Phone size={14} />+91 92203 91856</a><p>GSN Infratech, D-80, Sector 2<br />Noida, 201301</p></div>
-      </div>
-      <div className="wordmark" data-reveal="lines" aria-hidden="true"><Ln>Nurospark</Ln></div>
-      <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Nurospark. All rights reserved.</span><span>Psychology for better life</span></div>
-    </footer>
-  </>;
+  );
 }

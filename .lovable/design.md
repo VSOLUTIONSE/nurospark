@@ -24,6 +24,9 @@ Principles taken, layouts not copied.
 ## Sections
 Opening headline with two equal entry rows, expanding photograph, scroll-read statement, Learn & Be heard split, pinned sideways "how you learn" band, curriculum with photograph, full-bleed student quote, counsellors, assessments with photograph, questions, closing and footer wordmark.
 
+## Pages
+Courses (category index with a sticky heading per category), Counselling (split opening, steps, areas of support switcher, portraits and a text directory), About (vision and mission as giant drifting words, student feedback row), Assessments (ledger of tests), Contact (giant phone and email, no form by the owner's choice). Each inner page opens differently: wide photograph, split photograph or type only.
+
 ## Motion
 Each section moves differently: masked line rise on headings, photograph that widens as you scroll, words that darken with scroll, a rotating ampersand, a pinned band that travels sideways, curtain reveals on photographs, staggered rows, parallax on the quote photograph, header that hides going down and returns going up, button fill and arrow shifts. Reduced motion switches all of it off and content stays visible.
 
