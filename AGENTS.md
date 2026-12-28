@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the redesigned marketing homepage in the existing TanStack Start route; preserve Nurospark's external operational destinations until a separate migration is requested, so enquiries and service flows remain with the existing business.
+- Define all visual colors and typography as semantic tokens in src/styles.css, so the editorial identity remains consistent.
