@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import logo from "../assets/nurospark-logo.png.asset.json";
 import { contact, site } from "../lib/nurospark";
 
@@ -96,12 +96,12 @@ export function SiteHeader() {
       <nav className="desktop-nav" aria-label="Main navigation">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>{item.label}</Link>)}
       </nav>
-      <Link className="header-contact" to="/contact">Talk to us <ArrowRight size={15} /></Link>
-      {hydrated && <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>}
+      <Link className="header-contact" to="/contact" activeProps={{ className: "is-active" }}>Talk to us <ArrowRight size={15} /></Link>
+      {hydrated && <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}><span aria-hidden="true" /><span aria-hidden="true" /></button>}
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          {nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
-          <Link to="/contact" onClick={() => setMenuOpen(false)}>Talk to us</Link>
+          {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }} onClick={() => setMenuOpen(false)}><span>{item.label}</span><ArrowRight size={22} aria-hidden="true" /></Link>)}
+          <Link to="/contact" activeProps={{ className: "is-active" }} onClick={() => setMenuOpen(false)}><span>Talk to us</span><ArrowRight size={22} aria-hidden="true" /></Link>
         </nav>
       )}
     </header>
@@ -124,6 +124,7 @@ export function SiteFooter() {
         <div><h3>Nurospark</h3><Link to="/about">About us</Link><a href={`${site}/blogs`}>Insights and articles</a><Link to="/contact">Contact</Link></div>
         <div><h3>Contact</h3><a href={`mailto:${contact.email}`}><Mail size={14} />{contact.email}</a><a href={contact.phoneHref}><Phone size={14} />{contact.phone}</a><p>{contact.address[0]}<br />{contact.address[1]}</p></div>
       </div>
+      <details className="photo-credits wrap"><summary>Photography credits</summary><p>Scene photographs are stock images, not Nurospark staff, students or premises. <a href="https://unsplash.com/photos/pathway-between-tall-trees-CILXoSRzvmc">Forest: Milan Seitler / Unsplash</a>. <a href="https://www.pexels.com/photo/focused-diverse-students-studying-at-table-6237964/">Learning: Monstera Production</a>. <a href="https://www.pexels.com/photo/a-psychologist-talking-to-her-patient-5336963/">Counselling</a> and <a href="https://www.pexels.com/photo/people-sharing-in-a-group-therapy-5711168/">group discussion: Tima Miroshnichenko</a>. <a href="https://www.pexels.com/photo/a-woman-holding-a-pen-and-a-notebook-9159661/">Reflection: Mikhail Nilov</a>. <a href="https://www.pexels.com/photo/a-woman-wearing-a-headset-7709198/">Contact: MART PRODUCTION</a>. All non-forest scenes via Pexels.</p></details>
       <div className="wordmark" data-reveal="lines" aria-hidden="true"><Ln>Nurospark</Ln></div>
       <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Nurospark. All rights reserved.</span><span>Psychology for better life</span></div>
     </footer>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import assessPhoto from "../assets/ns-assess.webp.asset.json";
+import assessPhoto from "../assets/real-reflection.webp.asset.json";
 import { Ln, useReveal } from "../components/site";
 import { assessments, site } from "../lib/nurospark";
 
@@ -28,7 +28,7 @@ function Assessments() {
           <p>Short self-assessments to help you reflect on how you are feeling. Each takes about five minutes. They are a starting point for reflection, not a clinical diagnosis.</p>
           <div className="split-actions"><a className="btn" href="#tests"><span>Choose an assessment</span><ArrowRight size={17} /></a><Link className="link" to="/counsellors">Prefer to talk to someone?</Link></div>
         </div>
-        <div className="split-photo"><img src={assessPhoto.url} width={1100} height={1375} fetchPriority="high" alt="A woman sitting by a window, reflecting, with a notebook beside her" /></div>
+        <div className="split-photo"><img src={assessPhoto.url} width={1100} height={1375} fetchPriority="high" alt="A woman reflecting by a window with a pen and notebook" /></div>
       </section>
 
       <section id="tests" className="tests wrap" aria-label="Assessments">

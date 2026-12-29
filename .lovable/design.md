@@ -16,9 +16,9 @@ Principles taken, layouts not copied.
 - Warm product: two-tone headlines and big media. Used for headings and the opening media block.
 
 ## Tokens
-- Type: Geist 300 for display (tracking -0.045em to -0.05em, leading 0.92 to 1.04), Geist 400 for text (16px, 14px rows), Geist 500 for buttons, Geist Mono 11px uppercase for data labels only. Headings are two-tone: ink, then a dimmed second phrase.
-- Colour: bone paper, near-black green ink, the logo's green as the single accent (hover and focus), a pale sage surface, a night green for dark sections. All defined in src/styles.css.
-- Shape: 14px on photographs, 8px on buttons, hairline rules instead of cards.
+- Type: Geist 600 for display (owner’s latest preference), Geist 500 italic for the opening’s second phrase. Reference typography is strengthened rather than replaced. Previously Geist 300 for display (tracking -0.045em to -0.05em, leading 0.92 to 1.04), Geist 400 for text (16px, 14px rows), Geist 500 for buttons, Geist Mono 11px uppercase for data labels only. Headings are two-tone: ink, then a dimmed second phrase.
+- Colour: bone paper, near-black green ink, the logo's green in buttons, active navigation, a rich green teaching band and pale green statement and assessment sections, a pale sage surface, a night green for dark sections. All defined in src/styles.css.
+- Shape: 14px on photographs, pill-shaped buttons, hairline rules instead of cards.
 - No eyebrow labels, em dashes, decorative numbering, diagonal arrows, floating dots, gradient blobs, glass panels or invented metrics.
 
 ## Sections
@@ -31,7 +31,10 @@ Courses (category index with a sticky heading per category), Counselling (split 
 Each section moves differently: masked line rise on headings, photograph that widens as you scroll, words that darken with scroll, a rotating ampersand, a pinned band that travels sideways, curtain reveals on photographs, staggered rows, parallax on the quote photograph, header that hides going down and returns going up, button fill and arrow shifts. Reduced motion switches all of it off and content stays visible.
 
 ## Imagery
-Opening, learning, room and group photographs are generated illustrations, not photographs of Nurospark's premises, staff or students. Counsellor portraits, names, roles, experience and languages, the student quote, modules and contact details come from nurospark.com.
+Use real web photography only, never AI-generated imagery (owner’s latest instruction). Forest: Milan Seitler via Unsplash. Learning: Monstera Production via Pexels. Counselling and group discussion: Tima Miroshnichenko via Pexels. Reflection: Mikhail Nilov via Pexels. Contact: MART PRODUCTION via Pexels. Sources are linked in the footer’s photography credits. Stock scenes do not represent Nurospark’s staff, students or premises. Counsellor portraits and business content remain from nurospark.com.
 
 ## Review
 Desktop 1280 and mobile 390 browser checks passed: fonts load as Geist, both entry rows reach their sections, course and counsellor links point to nurospark.com, the statement, pinned band, reveals, questions, hiding header and mobile menu behave, and there is no sideways overflow. Course, counsellor, assessment and contact pages remain on nurospark.com and were not exercised.
+
+## Latest refinement
+The homepage opens with a cinematic real forest-path photograph, bold white typography and a pale green italic second phrase. Two equal entry links remain. Navigation has pill-shaped green active states; the round hamburger transforms into a cross. Buttons lift, fill and compress on press; entry arrows gain a green circular fill. No business content or external journeys change.
