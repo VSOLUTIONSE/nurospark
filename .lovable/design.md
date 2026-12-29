@@ -38,3 +38,6 @@ Desktop 1280 and mobile 390 browser checks passed: fonts load as Geist, both ent
 
 ## Latest refinement
 The homepage opens with a cinematic real forest-path photograph, bold white typography and a pale green italic second phrase. Two equal entry links remain. Navigation has pill-shaped green active states; the round hamburger transforms into a cross. Buttons lift, fill and compress on press; entry arrows gain a green circular fill. No business content or external journeys change.
+
+## Detail pages
+Every destination that used to open the old site now has a page in this system: one page per course (two-tone title, facts row with icons, sticky heading beside the overview, modules as hairline accordions on the rich green band), per counsellor (portrait split or type-only opening, definition rows, "works with" list, green session band), per assessment (introduction with icon reminders on green), the career assessment, and Insights (pale green latest article, year index with sticky headings, reading column with a sticky side note). Only the final action (apply, book, answer a test) opens nurospark.com, by the owner's choice. Course fees, outlines, profiles and articles are copied from nurospark.com; its ratings, enrolment counts, discounts and other unverified figures are left out.

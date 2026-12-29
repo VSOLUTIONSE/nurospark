@@ -14,43 +14,43 @@ export const contact = {
   hours: "Every day, 9:30 am to 6:30 pm",
 };
 
-export type Course = { name: string; tag?: string; path: string };
+export type Course = { name: string; tag?: string; path: string; slug: string };
 export const courseGroups: { id: string; title: string; note: string; path: string; courses: Course[] }[] = [
   {
     id: "certificates", title: "Certificates", note: "Structured programmes that build a practical foundation.", path: "/course/certification-courses",
     courses: [
-      { name: "Certificate in Counselling Psychology", tag: "6 months", path: "/course/certification-courses/nurospark" },
-      { name: "Certificate in Positive Psychology", tag: "6 months", path: "/course/certification-courses/wwwnurosparkcomcertificate-in-positive-psychology" },
-      { name: "Certificate in Applied Psychology & Mental Well-being", tag: "3 months", path: "/course/certification-courses/3-month-certificate-course-in-applied-psychology-mental-well-being" },
-      { name: "Certificate in School Counselling", path: "/course/certification-courses/introduction-measurement-estimating-ad-dasd" },
-      { name: "Certificate in Child Psychology", path: "/course/certification-courses/comcertificate-in-child-psychology" },
-      { name: "Certificate in Life Coaching", path: "/course/certification-courses/httpsnurosparkcomcertificate-in-life-coaching" },
-      { name: "Certificate in Therapy", path: "/course/certification-courses/httpswwwnurosparkcomtherapy" },
+      { name: "Certificate in Counselling Psychology", tag: "6 months", path: "/course/certification-courses/nurospark", slug: "certificate-in-counselling-psychology" },
+      { name: "Certificate in Positive Psychology", tag: "6 months", path: "/course/certification-courses/wwwnurosparkcomcertificate-in-positive-psychology", slug: "certificate-in-positive-psychology" },
+      { name: "Certificate in Applied Psychology & Mental Well-being", tag: "3 months", path: "/course/certification-courses/3-month-certificate-course-in-applied-psychology-mental-well-being", slug: "certificate-in-applied-psychology-and-mental-well-being" },
+      { name: "Certificate in School Counselling", path: "/course/certification-courses/introduction-measurement-estimating-ad-dasd", slug: "certificate-in-school-counselling" },
+      { name: "Certificate in Child Psychology", path: "/course/certification-courses/comcertificate-in-child-psychology", slug: "certificate-in-child-psychology" },
+      { name: "Certificate in Life Coaching", path: "/course/certification-courses/httpsnurosparkcomcertificate-in-life-coaching", slug: "certificate-in-life-coaching" },
+      { name: "Certificate in Therapy", path: "/course/certification-courses/httpswwwnurosparkcomtherapy", slug: "certificate-in-therapy" },
     ],
   },
   {
     id: "short-courses", title: "Short courses", note: "Focused skills for one area of life or work.", path: "/course/short-courses",
     courses: [
-      { name: "Relationship & Couples Counselling Skills", path: "/course/short-courses/relationship-couples-counseling-skills" },
-      { name: "Child Behaviour Management and Parenting Psychology", path: "/course/short-courses/child-behavior-management-course-parenting-psychology" },
-      { name: "Psychology of Leadership & Emotional Intelligence", path: "/course/short-courses/leadership-psychology-emotional-intelligence-course-team-management-training-psychology-of-leadership" },
+      { name: "Relationship & Couples Counselling Skills", path: "/course/short-courses/relationship-couples-counseling-skills", slug: "relationship-and-couples-counselling-skills" },
+      { name: "Child Behaviour Management and Parenting Psychology", path: "/course/short-courses/child-behavior-management-course-parenting-psychology", slug: "child-behaviour-management-and-parenting-psychology" },
+      { name: "Psychology of Leadership & Emotional Intelligence", path: "/course/short-courses/leadership-psychology-emotional-intelligence-course-team-management-training-psychology-of-leadership", slug: "psychology-of-leadership-and-emotional-intelligence" },
     ],
   },
   {
     id: "diplomas", title: "Diplomas", note: "Deeper study for people building a counselling career.", path: "/course/diploma-courses",
     courses: [
-      { name: "Diploma in Counselling Psychology", path: "/course/diploma-courses/comdiploma-in-counselling-psychology" },
-      { name: "Diploma in Counselling & Clinical Psychology", path: "/course/diploma-courses/wwwnurosparkcomdiploma-counselling-clinical-psychology" },
-      { name: "Diploma in Psychotherapy", tag: "1 year", path: "/course/diploma-courses/dioloma-in-psychotherapy" },
-      { name: "Diploma in Child Psychology and Parenting", path: "/course/diploma-courses/child-psychology-parenting-diploma" },
-      { name: "Diploma in Guidance and Counselling", path: "/course/diploma-courses/wwwnuorsparkcomcoursesdiploma-in-guidance-and-counselling" },
-      { name: "Diploma in Industrial & Organizational Psychology", path: "/course/diploma-courses/coursediploma-in-organizational-psychology" },
-      { name: "Diploma in Career Psychology", path: "/course/diploma-courses/wwwnurosparkcomdiploma-in-career-psychology" },
+      { name: "Diploma in Counselling Psychology", path: "/course/diploma-courses/comdiploma-in-counselling-psychology", slug: "diploma-in-counselling-psychology" },
+      { name: "Diploma in Counselling & Clinical Psychology", path: "/course/diploma-courses/wwwnurosparkcomdiploma-counselling-clinical-psychology", slug: "diploma-in-counselling-and-clinical-psychology" },
+      { name: "Diploma in Psychotherapy", tag: "1 year", path: "/course/diploma-courses/dioloma-in-psychotherapy", slug: "diploma-in-psychotherapy" },
+      { name: "Diploma in Child Psychology and Parenting", path: "/course/diploma-courses/child-psychology-parenting-diploma", slug: "diploma-in-child-psychology-and-parenting" },
+      { name: "Diploma in Guidance and Counselling", path: "/course/diploma-courses/wwwnuorsparkcomcoursesdiploma-in-guidance-and-counselling", slug: "diploma-in-guidance-and-counselling" },
+      { name: "Diploma in Industrial & Organizational Psychology", path: "/course/diploma-courses/coursediploma-in-organizational-psychology", slug: "diploma-in-industrial-and-organizational-psychology" },
+      { name: "Diploma in Career Psychology", path: "/course/diploma-courses/wwwnurosparkcomdiploma-in-career-psychology", slug: "diploma-in-career-psychology" },
     ],
   },
   {
     id: "masters", title: "Master's", note: "The full postgraduate route.", path: "/course/masters-course",
-    courses: [{ name: "Master in Psychology", path: "/course/masters-course/master-in-psychology" }],
+    courses: [{ name: "Master in Psychology", path: "/course/masters-course/master-in-psychology", slug: "master-in-psychology" }],
   },
 ];
 
@@ -63,12 +63,12 @@ export const methods: [string, string][] = [
 ];
 
 export const people = [
-  { name: "Kriti Kamal", role: "Counselling Psychologist", meta: "10 yrs · Hindi, English, Punjabi", focus: "Relationship and couple counselling, emotional wellness and personal growth", src: kriti.url, pos: "50% 20%", href: `${site}/counsellor/kriti-kamal-counselling-psychologist` },
-  { name: "Varnica Kotnala Singh", role: "Clinical Psychologist", meta: "7 yrs · Hindi, English", focus: "CBT, trauma therapy, child development and adolescent mental health", src: varnica.url, pos: "50% 20%", href: `${site}/counsellor/mrs-varnica-kotnala-singh-clinical-psychologist` },
-  { name: "Manish Arora", role: "Trauma & PTSD Specialist", meta: "10 yrs · Hindi, English", focus: "Trauma recovery, panic disorders, anxiety and emotional regulation", src: manish.url, pos: "50% 15%", href: `${site}/counsellor/manish-arora-trauma-ptsd-specialist-emdr-practitioner` },
+  { name: "Kriti Kamal", role: "Counselling Psychologist", meta: "10 yrs · Hindi, English, Punjabi", focus: "Relationship and couple counselling, emotional wellness and personal growth", src: kriti.url, pos: "50% 20%", old: "kriti-kamal-counselling-psychologist" },
+  { name: "Varnica Kotnala Singh", role: "Clinical Psychologist", meta: "7 yrs · Hindi, English", focus: "CBT, trauma therapy, child development and adolescent mental health", src: varnica.url, pos: "50% 20%", old: "mrs-varnica-kotnala-singh-clinical-psychologist" },
+  { name: "Manish Arora", role: "Trauma & PTSD Specialist", meta: "10 yrs · Hindi, English", focus: "Trauma recovery, panic disorders, anxiety and emotional regulation", src: manish.url, pos: "50% 15%", old: "manish-arora-trauma-ptsd-specialist-emdr-practitioner" },
 ];
 
-/** [name, role, experience and languages, focus, profile slug on nurospark.com if known] */
+/** [name, role, experience and languages, focus, profile address on nurospark.com if known] */
 export const directory: [string, string, string, string, string?][] = [
   ["Thwisha Banarjee", "Counselling Psychologist", "15 yrs · English, Hindi, Bengali", "Anxiety and panic, low mood, ADHD and inattention, bullying and peer difficulties", "thwisha-banarjee-counselling-psychologist"],
   ["Aarav Sinha", "Senior Clinical Psychologist", "12 yrs · English, Hindi, Marathi", "Anxiety, CBT and REBT, bipolar disorder support", "aarav-sinha-senior-clinical-psychologist"],
@@ -122,3 +122,20 @@ export const voices: [string, string][] = [
   ["Initially, I was skeptical about online counseling, but Nuro Spark made me believe in it. The therapist created such a safe space that I could share my feelings openly without judgment.", "Neha, Mumbai"],
   ["The way NuroSpark uses illustrations in every class makes concepts so clear. I could literally ‘see’ psychology happening in real-life examples. It never felt like theory. It felt alive.", "Rehan, Assam"],
 ];
+
+export const sessionFacts: [string, string][] = [
+  ["Confidential", "Your privacy comes first. What you share in a session stays between you and your counsellor."],
+  ["On your schedule", "Book a time that suits you: early morning, evenings or weekends, online or in person."],
+  ["Your format", "Video call, audio call or text chat. Pick what feels most comfortable and change it between sessions."],
+];
+
+export const counsellorSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Everyone with a profile page: the three featured counsellors, then the directory. `old` is the profile address on nurospark.com, where booking still happens. */
+export type Counsellor = { slug: string; name: string; role: string; meta: string; focus: string; old?: string; src?: string; pos?: string };
+export const counsellors: Counsellor[] = [
+  ...people.map((person) => ({ ...person, slug: counsellorSlug(person.name) })),
+  ...directory.map(([name, role, meta, focus, old]) => ({ slug: counsellorSlug(name), name, role, meta, focus, ...(old ? { old } : {}) })),
+];
+
+export const allCourses = courseGroups.flatMap((group) => group.courses.map((course) => ({ ...course, groupId: group.id, groupTitle: group.title })));

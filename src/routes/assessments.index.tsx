@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import assessPhoto from "../assets/real-reflection.webp.asset.json";
 import { Ln, useReveal } from "../components/site";
-import { assessments, site } from "../lib/nurospark";
+import { assessments } from "../lib/nurospark";
 
-export const Route = createFileRoute("/assessments")({
+export const Route = createFileRoute("/assessments/")({
   head: () => ({
     meta: [
       { title: "Mental health assessments | Nurospark" },
@@ -33,9 +33,8 @@ function Assessments() {
 
       <section id="tests" className="tests wrap" aria-label="Assessments">
         <ul data-reveal="rows">
-          {assessments.map(([name, text, id]) => <li key={id}><a href={`${site}/assessment/start/${id}`}><h2>{name}</h2><p>{text}</p><small>5 min</small><ArrowRight size={20} aria-hidden="true" /></a></li>)}
+          {assessments.map(([name, text, id]) => <li key={id}><Link to="/assessments/$id" params={{ id: String(id) }}><h2>{name}</h2><p>{text}</p><small>5 min</small><ArrowRight size={20} aria-hidden="true" /></Link></li>)}
         </ul>
-        <small>Assessments open on nurospark.com.</small>
       </section>
 
       <section className="band-green">
@@ -43,7 +42,7 @@ function Assessments() {
           <h2 data-reveal="lines"><Ln>Thinking of</Ln><Ln><span className="dim">studying psychology?</span></Ln></h2>
           <div className="band-copy">
             <p>The free career assessment helps you reflect on which psychology path may suit you before you choose a course.</p>
-            <a className="btn btn-light" href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span></a>
+            <Link className="btn btn-light" to="/career-assessment"><span>Take the free career assessment</span></Link>
           </div>
         </div>
       </section>

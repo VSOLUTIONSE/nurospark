@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Marketing pages are route files that share the header and footer rendered in `__root.tsx` and read business content from `src/lib/nurospark.ts`; enrolment, counsellor profiles, bookings and tests keep linking to nurospark.com until a migration is requested, so those flows remain with the existing business.
+- Marketing pages are route files that share the header and footer rendered in `__root.tsx` and read business content from `src/lib/nurospark.ts`; every page a visitor reads (course, counsellor profile, test introduction, career assessment, article) is a route here, and only the final action (applying, booking, answering a test) links to nurospark.com, so applications and results keep reaching the existing business system.
 - Define all visual colors and typography as semantic tokens in src/styles.css, so the editorial identity remains consistent.
 - Scroll-linked motion uses `motion/react`; entrance reveals use CSS driven by the `useReveal` hook in `src/components/site.tsx` (`data-reveal`), called once in every page, so content stays visible without scripts and under reduced motion.
+- Long copied content (course outlines, articles) lives as one JSON file per item under `src/content/`, loaded on demand through `src/lib/content.ts`, so opening one page never loads the whole collection.

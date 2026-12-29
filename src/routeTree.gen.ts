@@ -11,10 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AssessmentsRouteImport } from './routes/assessments'
+import { Route as CareerAssessmentRouteImport } from './routes/career-assessment'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CounsellorsRouteImport } from './routes/counsellors'
-import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as AssessmentsIndexRouteImport } from './routes/assessments.index'
+import { Route as AssessmentsIdRouteImport } from './routes/assessments.$id'
+import { Route as CounsellorsIndexRouteImport } from './routes/counsellors.index'
+import { Route as CounsellorsSlugRouteImport } from './routes/counsellors.$slug'
+import { Route as CoursesIndexRouteImport } from './routes/courses.index'
+import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,9 +32,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentsRoute = AssessmentsRouteImport.update({
-  id: '/assessments',
-  path: '/assessments',
+const CareerAssessmentRoute = CareerAssessmentRouteImport.update({
+  id: '/career-assessment',
+  path: '/career-assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -36,65 +42,148 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CounsellorsRoute = CounsellorsRouteImport.update({
-  id: '/counsellors',
-  path: '/counsellors',
+const AssessmentsIndexRoute = AssessmentsIndexRouteImport.update({
+  id: '/assessments/',
+  path: '/assessments/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CoursesRoute = CoursesRouteImport.update({
-  id: '/courses',
-  path: '/courses',
+const AssessmentsIdRoute = AssessmentsIdRouteImport.update({
+  id: '/assessments/$id',
+  path: '/assessments/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CounsellorsIndexRoute = CounsellorsIndexRouteImport.update({
+  id: '/counsellors/',
+  path: '/counsellors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CounsellorsSlugRoute = CounsellorsSlugRouteImport.update({
+  id: '/counsellors/$slug',
+  path: '/counsellors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesSlugRoute = CoursesSlugRouteImport.update({
+  id: '/courses/$slug',
+  path: '/courses/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights/$slug',
+  path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/assessments': typeof AssessmentsRoute
+  '/career-assessment': typeof CareerAssessmentRoute
   '/contact': typeof ContactRoute
-  '/counsellors': typeof CounsellorsRoute
-  '/courses': typeof CoursesRoute
+  '/assessments/$id': typeof AssessmentsIdRoute
+  '/counsellors/$slug': typeof CounsellorsSlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/assessments/': typeof AssessmentsIndexRoute
+  '/counsellors/': typeof CounsellorsIndexRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/assessments': typeof AssessmentsRoute
+  '/career-assessment': typeof CareerAssessmentRoute
   '/contact': typeof ContactRoute
-  '/counsellors': typeof CounsellorsRoute
-  '/courses': typeof CoursesRoute
+  '/assessments/$id': typeof AssessmentsIdRoute
+  '/counsellors/$slug': typeof CounsellorsSlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/assessments': typeof AssessmentsIndexRoute
+  '/counsellors': typeof CounsellorsIndexRoute
+  '/courses': typeof CoursesIndexRoute
+  '/insights': typeof InsightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/assessments': typeof AssessmentsRoute
+  '/career-assessment': typeof CareerAssessmentRoute
   '/contact': typeof ContactRoute
-  '/counsellors': typeof CounsellorsRoute
-  '/courses': typeof CoursesRoute
+  '/assessments/$id': typeof AssessmentsIdRoute
+  '/counsellors/$slug': typeof CounsellorsSlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/assessments/': typeof AssessmentsIndexRoute
+  '/counsellors/': typeof CounsellorsIndexRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/assessments' | '/contact' | '/counsellors' | '/courses'
+    | '/'
+    | '/about'
+    | '/career-assessment'
+    | '/contact'
+    | '/assessments/$id'
+    | '/counsellors/$slug'
+    | '/courses/$slug'
+    | '/insights/$slug'
+    | '/assessments/'
+    | '/counsellors/'
+    | '/courses/'
+    | '/insights/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/assessments' | '/contact' | '/counsellors' | '/courses'
+  to:
+    | '/'
+    | '/about'
+    | '/career-assessment'
+    | '/contact'
+    | '/assessments/$id'
+    | '/counsellors/$slug'
+    | '/courses/$slug'
+    | '/insights/$slug'
+    | '/assessments'
+    | '/counsellors'
+    | '/courses'
+    | '/insights'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/assessments'
+    | '/career-assessment'
     | '/contact'
-    | '/counsellors'
-    | '/courses'
+    | '/assessments/$id'
+    | '/counsellors/$slug'
+    | '/courses/$slug'
+    | '/insights/$slug'
+    | '/assessments/'
+    | '/counsellors/'
+    | '/courses/'
+    | '/insights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AssessmentsRoute: typeof AssessmentsRoute
+  CareerAssessmentRoute: typeof CareerAssessmentRoute
   ContactRoute: typeof ContactRoute
-  CounsellorsRoute: typeof CounsellorsRoute
-  CoursesRoute: typeof CoursesRoute
+  AssessmentsIdRoute: typeof AssessmentsIdRoute
+  CounsellorsSlugRoute: typeof CounsellorsSlugRoute
+  CoursesSlugRoute: typeof CoursesSlugRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
+  AssessmentsIndexRoute: typeof AssessmentsIndexRoute
+  CounsellorsIndexRoute: typeof CounsellorsIndexRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -113,11 +202,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/assessments': {
-      id: '/assessments'
-      path: '/assessments'
-      fullPath: '/assessments'
-      preLoaderRoute: typeof AssessmentsRouteImport
+    '/career-assessment': {
+      id: '/career-assessment'
+      path: '/career-assessment'
+      fullPath: '/career-assessment'
+      preLoaderRoute: typeof CareerAssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -127,18 +216,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/counsellors': {
-      id: '/counsellors'
-      path: '/counsellors'
-      fullPath: '/counsellors'
-      preLoaderRoute: typeof CounsellorsRouteImport
+    '/assessments/': {
+      id: '/assessments/'
+      path: '/assessments'
+      fullPath: '/assessments/'
+      preLoaderRoute: typeof AssessmentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/courses': {
-      id: '/courses'
+    '/assessments/$id': {
+      id: '/assessments/$id'
+      path: '/assessments/$id'
+      fullPath: '/assessments/$id'
+      preLoaderRoute: typeof AssessmentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counsellors/': {
+      id: '/counsellors/'
+      path: '/counsellors'
+      fullPath: '/counsellors/'
+      preLoaderRoute: typeof CounsellorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counsellors/$slug': {
+      id: '/counsellors/$slug'
+      path: '/counsellors/$slug'
+      fullPath: '/counsellors/$slug'
+      preLoaderRoute: typeof CounsellorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/': {
+      id: '/courses/'
       path: '/courses'
-      fullPath: '/courses'
-      preLoaderRoute: typeof CoursesRouteImport
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/$slug': {
+      id: '/courses/$slug'
+      path: '/courses/$slug'
+      fullPath: '/courses/$slug'
+      preLoaderRoute: typeof CoursesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -147,10 +278,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AssessmentsRoute: AssessmentsRoute,
+  CareerAssessmentRoute: CareerAssessmentRoute,
   ContactRoute: ContactRoute,
-  CounsellorsRoute: CounsellorsRoute,
-  CoursesRoute: CoursesRoute,
+  AssessmentsIdRoute: AssessmentsIdRoute,
+  CounsellorsSlugRoute: CounsellorsSlugRoute,
+  CoursesSlugRoute: CoursesSlugRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
+  AssessmentsIndexRoute: AssessmentsIndexRoute,
+  CounsellorsIndexRoute: CounsellorsIndexRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

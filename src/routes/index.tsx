@@ -7,7 +7,7 @@ import learnPhoto from "../assets/real-study.webp.asset.json";
 import roomPhoto from "../assets/real-therapy.webp.asset.json";
 import groupPhoto from "../assets/real-group.webp.asset.json";
 import { Ln, ScrollWords, useReveal } from "../components/site";
-import { methods, people, site } from "../lib/nurospark";
+import { counsellorSlug, methods, people } from "../lib/nurospark";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -192,10 +192,10 @@ function Home() {
           <p>Faculty and counsellors across clinical, counselling and child psychology. Read a profile, then book when you are ready.</p>
         </div>
         <ul className="people">
-          {people.map((person) => <li key={person.name} data-reveal="clip"><a href={person.href}>
+          {people.map((person) => <li key={person.name} data-reveal="clip"><Link to="/counsellors/$slug" params={{ slug: counsellorSlug(person.name) }}>
             <div className="portrait"><img src={person.src} style={{ objectPosition: person.pos }} loading="lazy" width={600} height={750} alt={`${person.name}, ${person.role} at Nurospark`} /></div>
             <h3>{person.name}</h3><p>{person.role}</p><small>{person.meta}</small><p className="focus">{person.focus}</p>
-          </a></li>)}
+          </Link></li>)}
         </ul>
         <Link className="link" to="/counsellors">Meet all counselling professionals <ArrowRight size={16} /></Link>
       </section>
@@ -207,7 +207,7 @@ function Home() {
           <p>Short assessments can help you reflect on how you are feeling, or on which psychology path may suit you.</p>
           <div className="assess-links" data-reveal="rows">
             <Link to="/assessments"><span>Explore mental health assessments</span><ArrowRight size={18} /></Link>
-            <a href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span><ArrowRight size={18} /></a>
+            <Link to="/career-assessment"><span>Take the free career assessment</span><ArrowRight size={18} /></Link>
           </div>
           <small>A starting point for reflection, not a clinical diagnosis.</small>
         </div>

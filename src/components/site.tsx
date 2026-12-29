@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import logo from "../assets/nurospark-logo.png.asset.json";
-import { contact, site } from "../lib/nurospark";
+import { contact } from "../lib/nurospark";
+import type { Block } from "../lib/content";
 
 /** One masked line of a heading; slides up from behind its own baseline. */
 export function Ln({ children }: { children: ReactNode }) {
@@ -120,12 +121,52 @@ export function SiteFooter() {
       )}
       <div className="wrap footer-grid">
         <div><h3>Find your path</h3><Link to="/courses">Psychology courses</Link><Link to="/counsellors">Counselling support</Link><Link to="/assessments">Mental health assessments</Link></div>
-        <div><h3>Nurospark</h3><Link to="/about">About us</Link><a href={`${site}/blogs`}>Insights and articles</a><Link to="/contact">Contact</Link></div>
+        <div><h3>Nurospark</h3><Link to="/about">About us</Link><Link to="/insights">Insights and articles</Link><Link to="/contact">Contact</Link></div>
         <div><h3>Contact</h3><a href={`mailto:${contact.email}`}><Mail size={14} />{contact.email}</a><a href={contact.phoneHref}><Phone size={14} />{contact.phone}</a><p>{contact.address[0]}<br />{contact.address[1]}</p></div>
       </div>
       <details className="photo-credits wrap"><summary>Photography credits</summary><p>Scene photographs are stock images, not Nurospark staff, students or premises. <a href="https://unsplash.com/photos/pathway-between-tall-trees-CILXoSRzvmc">Forest: Milan Seitler / Unsplash</a>. <a href="https://www.pexels.com/photo/focused-diverse-students-studying-at-table-6237964/">Learning: Monstera Production</a>. <a href="https://www.pexels.com/photo/a-psychologist-talking-to-her-patient-5336963/">Counselling</a> and <a href="https://www.pexels.com/photo/people-sharing-in-a-group-therapy-5711168/">group discussion: Tima Miroshnichenko</a>. <a href="https://www.pexels.com/photo/a-woman-holding-a-pen-and-a-notebook-9159661/">Reflection: Mikhail Nilov</a>. <a href="https://www.pexels.com/photo/a-woman-wearing-a-headset-7709198/">Contact: MART PRODUCTION</a>. All non-forest scenes via Pexels.</p></details>
       <div className="wordmark" data-reveal="lines" aria-hidden="true"><Ln>Nurospark</Ln></div>
       <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Nurospark. All rights reserved.</span><span>Psychology for better life</span></div>
     </footer>
+  );
+}
+
+/** Copied long-form content (course outlines, articles): headings, paragraphs and lists in reading order. */
+export function Blocks({ blocks, heading: Heading = "h3" }: { blocks: Block[]; heading?: "h2" | "h3" | "h4" }) {
+  const groups: ({ kind: "h" | "p"; text: string } | { kind: "ul"; items: string[] })[] = [];
+  for (const [kind, text] of blocks) {
+    const last = groups.at(-1);
+    if (kind !== "li") groups.push({ kind, text });
+    else if (last?.kind === "ul") last.items.push(text);
+    else groups.push({ kind: "ul", items: [text] });
+  }
+  return (
+    <div className="prose">
+      {groups.map((group, i) => group.kind === "ul" ? <ul key={i}>{group.items.map((item, j) => <li key={j}>{item}</li>)}</ul> : group.kind === "h" ? <Heading key={i}>{group.text}</Heading> : <p key={i}>{group.text}</p>)}
+    </div>
+  );
+}
+
+/** Shown when a course, profile, test or article address matches nothing. */
+export function PageMissing({ what, to, label }: { what: string; to: "/courses" | "/counsellors" | "/assessments" | "/insights"; label: string }) {
+  return (
+    <main id="main">
+      <section className="page-hero detail-hero wrap">
+        <h1><Ln>We could not find <span className="dim">that {what}.</span></Ln></h1>
+        <div className="hero-foot"><p>It may have moved or been renamed.</p><div className="split-actions"><Link className="btn" to={to}><span>{label}</span></Link></div></div>
+      </section>
+    </main>
+  );
+}
+
+/** Shown when a page's content fails to load. */
+export function PageError({ reset }: { reset: () => void }) {
+  return (
+    <main id="main">
+      <section className="page-hero detail-hero wrap">
+        <h1><Ln>This page <span className="dim">did not load.</span></Ln></h1>
+        <div className="hero-foot"><p>Please try again in a moment.</p><div className="split-actions"><button type="button" className="btn" onClick={reset}><span>Try again</span></button></div></div>
+      </section>
+    </main>
   );
 }

@@ -15,9 +15,21 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it.each(["/courses", "/counsellors", "/about", "/assessments", "/contact"])("has its own page for %s", (path) => {
+  it.each([
+    ["/courses", "/courses/"],
+    ["/counsellors", "/counsellors/"],
+    ["/about", "/about"],
+    ["/assessments", "/assessments/"],
+    ["/contact", "/contact"],
+    ["/insights", "/insights/"],
+    ["/career-assessment", "/career-assessment"],
+    ["/courses/diploma-in-psychotherapy", "/courses/$slug"],
+    ["/counsellors/kriti-kamal", "/counsellors/$slug"],
+    ["/assessments/9", "/assessments/$id"],
+    ["/insights/why-do-we-overthink-at-night", "/insights/$slug"],
+  ])("has its own page for %s", (path, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
   });
 });

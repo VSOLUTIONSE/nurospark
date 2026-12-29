@@ -3,9 +3,9 @@ import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import roomPhoto from "../assets/real-therapy.webp.asset.json";
 import { Ln, useReveal } from "../components/site";
-import { areas, directory, people, site } from "../lib/nurospark";
+import { areas, counsellorSlug, directory, people, sessionFacts as facts } from "../lib/nurospark";
 
-export const Route = createFileRoute("/counsellors")({
+export const Route = createFileRoute("/counsellors/")({
   head: () => ({
     meta: [
       { title: "Counselling | Nurospark" },
@@ -19,11 +19,6 @@ export const Route = createFileRoute("/counsellors")({
   component: Counsellors,
 });
 
-const facts: [string, string][] = [
-  ["Confidential", "Your privacy comes first. What you share in a session stays between you and your counsellor."],
-  ["On your schedule", "Book a time that suits you: early morning, evenings or weekends, online or in person."],
-  ["Your format", "Video call, audio call or text chat. Pick what feels most comfortable and change it between sessions."],
-];
 const steps: [string, string][] = [
   ["Browse profiles", "Explore counsellors by specialisation, language and experience."],
   ["Choose your counsellor", "Read bios, check qualifications and pick the professional who feels right for you."],
@@ -87,18 +82,18 @@ function Counsellors() {
       <section id="directory" className="team wrap">
         <div className="team-head">
           <h2 data-reveal="lines"><Ln>Meet the</Ln><Ln><span className="dim">counsellors.</span></Ln></h2>
-          <p>Open a profile to read more and book a session. Profiles and booking open on nurospark.com.</p>
+          <p>Open a profile to read about a counsellor’s approach, experience and languages, then book when you are ready.</p>
         </div>
         <ul className="people">
-          {people.map((person) => <li key={person.name} data-reveal="clip"><a href={person.href}>
+          {people.map((person) => <li key={person.name} data-reveal="clip"><Link to="/counsellors/$slug" params={{ slug: counsellorSlug(person.name) }}>
             <div className="portrait"><img src={person.src} style={{ objectPosition: person.pos }} loading="lazy" width={600} height={750} alt={`${person.name}, ${person.role} at Nurospark`} /></div>
             <h3>{person.name}</h3><p>{person.role}</p><small>{person.meta}</small><p className="focus">{person.focus}</p>
-          </a></li>)}
+          </Link></li>)}
         </ul>
         <ul className="directory" data-reveal="rows">
-          {directory.map(([name, role, meta, focus, slug]) => <li key={name}><a href={slug ? `${site}/counsellor/${slug}` : `${site}/counsellors`}>
+          {directory.map(([name, role, meta, focus]) => <li key={name}><Link to="/counsellors/$slug" params={{ slug: counsellorSlug(name) }}>
             <strong>{name}</strong><span>{role}</span><span>{focus}</span><small>{meta}</small><ArrowRight size={16} aria-hidden="true" />
-          </a></li>)}
+          </Link></li>)}
         </ul>
       </section>
 

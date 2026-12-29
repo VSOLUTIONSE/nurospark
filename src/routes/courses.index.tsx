@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import coursesPhoto from "../assets/real-study.webp.asset.json";
 import { ExpandingPhoto, Ln, ScrollWords, useReveal } from "../components/site";
-import { courseGroups, methods, site } from "../lib/nurospark";
+import { courseGroups, methods } from "../lib/nurospark";
 
-export const Route = createFileRoute("/courses")({
+export const Route = createFileRoute("/courses/")({
   head: () => ({
     meta: [
       { title: "Psychology courses | Nurospark" },
@@ -39,10 +39,9 @@ function Courses() {
             <div className="catalog-head">
               <h2 data-reveal="lines"><Ln>{group.title}</Ln></h2>
               <p>{group.note}</p>
-              <a className="link" href={`${site}${group.path}`}>Open this category</a>
             </div>
             <ul className="ledger" data-reveal="rows">
-              {group.courses.map((course) => <li key={course.path}><a href={`${site}${course.path}`}><span>{course.name}</span>{course.tag ? <small>{course.tag}</small> : <i />}<ArrowRight size={18} aria-hidden="true" /></a></li>)}
+              {group.courses.map((course) => <li key={course.slug}><Link to="/courses/$slug" params={{ slug: course.slug }}><span>{course.name}</span>{course.tag ? <small>{course.tag}</small> : <i />}<ArrowRight size={18} aria-hidden="true" /></Link></li>)}
             </ul>
           </div>
         ))}
@@ -65,7 +64,7 @@ function Courses() {
       <section className="wrap two-col tight-top">
         <h2 data-reveal="lines"><Ln>Not sure</Ln><Ln><span className="dim">which one fits?</span></Ln></h2>
         <div className="assess-links" data-reveal="rows">
-          <a href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span><ArrowRight size={18} /></a>
+          <Link to="/career-assessment"><span>Take the free career assessment</span><ArrowRight size={18} /></Link>
           <Link to="/contact"><span>Ask about fees and schedules</span><ArrowRight size={18} /></Link>
           <Link to="/about"><span>Read about how Nurospark teaches</span><ArrowRight size={18} /></Link>
         </div>
