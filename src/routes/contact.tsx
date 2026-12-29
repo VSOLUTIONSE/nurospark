@@ -34,7 +34,7 @@ function Contact() {
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </section>
 
-      <section className="contact-grid wrap">
+      <section className="contact-grid wrap band-green">
         <div className="curriculum-photo" data-reveal="clip"><img src={contactPhoto.url} width={1100} height={1375} loading="lazy" alt="A customer support professional wearing a headset" /></div>
         <div>
           <dl className="deflist" data-reveal="rows">

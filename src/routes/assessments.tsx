@@ -38,7 +38,7 @@ function Assessments() {
         <small>Assessments open on nurospark.com.</small>
       </section>
 
-      <section className="band-night">
+      <section className="band-green">
         <div className="wrap two-col">
           <h2 data-reveal="lines"><Ln>Thinking of</Ln><Ln><span className="dim">studying psychology?</span></Ln></h2>
           <div className="band-copy">

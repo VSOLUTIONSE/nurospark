@@ -77,7 +77,7 @@ function Counsellors() {
 
       <dl className="facts" data-reveal="rows">{facts.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
 
-      <section className="steps wrap">
+      <section className="steps wrap band-green">
         <h2 data-reveal="lines"><Ln>From first look</Ln><Ln><span className="dim">to first session.</span></Ln></h2>
         <ol data-reveal="rows">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>

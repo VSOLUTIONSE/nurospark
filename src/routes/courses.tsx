@@ -48,7 +48,7 @@ function Courses() {
         ))}
       </section>
 
-      <section className="band-night">
+      <section className="band-green">
         <div className="wrap two-col">
           <h2 data-reveal="lines"><Ln>How every</Ln><Ln>course <span className="dim">is taught.</span></Ln></h2>
           <dl className="deflist" data-reveal="rows">{methods.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>

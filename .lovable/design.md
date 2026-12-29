@@ -17,7 +17,7 @@ Principles taken, layouts not copied.
 
 ## Tokens
 - Type: Geist 600 for display (owner’s latest preference), Geist 500 italic for the opening’s second phrase. Reference typography is strengthened rather than replaced. Previously Geist 300 for display (tracking -0.045em to -0.05em, leading 0.92 to 1.04), Geist 400 for text (16px, 14px rows), Geist 500 for buttons, Geist 500 at 13px with natural case and gentle tracking for all small labels and supporting topics (superseding the monospaced uppercase treatment). Headings are two-tone: ink, then a dimmed second phrase.
-- Colour: bone paper, near-black green ink, the logo's green in buttons, active navigation, a rich green teaching band and pale green statement and assessment sections, a pale sage surface, a night green for dark sections. All defined in src/styles.css.
+- Colour: bone paper, near-black green ink, the logo's green in buttons, active navigation, a shared rich green band on the homepage teaching section and each inner page (course teaching, counselling steps, About values, career assessment, and Contact visit details), with pale green statement and assessment sections, a pale sage surface, a night green for dark sections. All defined in src/styles.css.
 - Shape: 14px on photographs, pill-shaped buttons, hairline rules instead of cards.
 - No eyebrow labels, em dashes, decorative numbering, diagonal arrows, floating dots, gradient blobs, glass panels or invented metrics.
 

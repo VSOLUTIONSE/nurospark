@@ -281,6 +281,19 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .tight-top { padding-top: 0; }
 .band-night { background: var(--night); color: var(--night-foreground); }
 .band-night .dim { color: var(--night-dim); }
+.band-green {
+  --foreground: var(--night-foreground);
+  --muted-foreground: color-mix(in oklch, var(--night-foreground) 80%, var(--green-band));
+  --dim: var(--hero-accent);
+  --border: var(--night-border);
+  --primary: var(--hero-accent);
+  background: var(--green-band);
+  color: var(--foreground);
+}
+.band-green .band-copy p { color: var(--muted-foreground); }
+.band-green .btn { background: var(--night-foreground); color: var(--green-band); }
+.band-green .btn::before { background: var(--hero-accent); }
+.steps.band-green, .contact-grid.band-green { padding-block: clamp(80px, 10vw, 152px); }
 .band-copy p { max-width: 420px; margin-bottom: 28px; color: var(--night-dim); }
 .deflist > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
 .deflist > div:last-child { border-bottom: 1px solid var(--border); }
