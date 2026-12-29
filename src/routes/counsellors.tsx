@@ -53,7 +53,7 @@ function Areas() {
             <div className="areas-panel" key={area.name} aria-live="polite">
               <p>{area.text}</p>
               <ul>{area.topics.map((topic) => <li key={topic}><small>{topic}</small></li>)}</ul>
-              <a className="btn" href="#directory"><span>Find a counsellor</span><ArrowRight size={17} /></a>
+              <a className="btn" href="#directory"><span>Find a counsellor</span></a>
             </div>
           )}
         </div>
@@ -70,7 +70,7 @@ function Counsellors() {
         <div className="split-copy">
           <h1><Ln>Someone</Ln><Ln>to <span className="dim">talk to.</span></Ln></h1>
           <p>You do not have to face this alone. Nurospark’s counsellors offer confidential, compassionate guidance, online or in person, on your schedule.</p>
-          <div className="split-actions"><a className="btn" href="#directory"><span>Browse counsellors</span><ArrowRight size={17} /></a><Link className="link" to="/contact">Talk to our team first</Link></div>
+          <div className="split-actions"><a className="btn" href="#directory"><span>Browse counsellors</span></a><Link className="link" to="/contact">Talk to our team first</Link></div>
         </div>
         <div className="split-photo"><img src={roomPhoto.url} width={1800} height={1200} fetchPriority="high" alt="A psychologist and client talking in a counselling room" /></div>
       </section>

@@ -26,7 +26,7 @@ function Assessments() {
         <div className="split-copy">
           <h1><Ln>Start with</Ln><Ln><span className="dim">a question.</span></Ln></h1>
           <p>Short self-assessments to help you reflect on how you are feeling. Each takes about five minutes. They are a starting point for reflection, not a clinical diagnosis.</p>
-          <div className="split-actions"><a className="btn" href="#tests"><span>Choose an assessment</span><ArrowRight size={17} /></a><Link className="link" to="/counsellors">Prefer to talk to someone?</Link></div>
+          <div className="split-actions"><a className="btn" href="#tests"><span>Choose an assessment</span></a><Link className="link" to="/counsellors">Prefer to talk to someone?</Link></div>
         </div>
         <div className="split-photo"><img src={assessPhoto.url} width={1100} height={1375} fetchPriority="high" alt="A woman reflecting by a window with a pen and notebook" /></div>
       </section>
@@ -43,7 +43,7 @@ function Assessments() {
           <h2 data-reveal="lines"><Ln>Thinking of</Ln><Ln><span className="dim">studying psychology?</span></Ln></h2>
           <div className="band-copy">
             <p>The free career assessment helps you reflect on which psychology path may suit you before you choose a course.</p>
-            <a className="btn btn-light" href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span><ArrowRight size={17} /></a>
+            <a className="btn btn-light" href={`${site}/nurospark-eligibility-test`}><span>Take the free career assessment</span></a>
           </div>
         </div>
       </section>

@@ -158,7 +158,7 @@ function Home() {
           <h2>Learn</h2>
           <ul className="rows">{learnRows.map(([label, tag]) => <li key={label}><span>{label}</span><small>{tag}</small></li>)}</ul>
           <p className="duo-note">Designed for beginners. No psychology background needed.</p>
-          <div className="duo-actions"><Link className="btn" to="/courses"><span>Explore psychology courses</span><ArrowRight size={17} /></Link><Link className="link" to="/contact">Ask about courses and fees</Link></div>
+          <div className="duo-actions"><Link className="btn" to="/courses"><span>Explore psychology courses</span></Link><Link className="link" to="/contact">Ask about courses and fees</Link></div>
         </article>
         <Ampersand />
         <article id="counselling" className="duo-col" data-reveal="rows">
@@ -180,7 +180,7 @@ function Home() {
             <h3>This program is for you if you are</h3>
             <dl>{audiences.map(([who, why]) => <div key={who}><dt>{who}</dt><dd>{why}</dd></div>)}</dl>
           </div>
-          <Link className="btn" to="/courses"><span>See all courses</span><ArrowRight size={17} /></Link>
+          <Link className="btn" to="/courses"><span>See all courses</span></Link>
         </div>
       </section>
 

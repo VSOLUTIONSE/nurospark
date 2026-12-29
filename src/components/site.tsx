@@ -95,7 +95,7 @@ export function SiteHeader() {
       <nav className="desktop-nav" aria-label="Main navigation">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>{item.label}</Link>)}
       </nav>
-      <Link className="header-contact" to="/contact" activeProps={{ className: "is-active" }}>Talk to us <ArrowRight size={15} /></Link>
+      <Link className="header-contact" to="/contact" activeProps={{ className: "is-active" }}>Talk to us</Link>
       {hydrated && <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}><span aria-hidden="true" /><span aria-hidden="true" /></button>}
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
@@ -115,7 +115,7 @@ export function SiteFooter() {
       {pathname !== "/contact" && (
         <div className="wrap closing">
           <h2 data-reveal="lines"><Ln>Your next chapter,</Ln><Ln><span className="dim">on your terms.</span></Ln></h2>
-          <div><p>Tell us whether you want to study or to talk to someone. We will point you to the right next step.</p><Link className="btn btn-light" to="/contact"><span>Start a conversation</span><ArrowRight size={17} /></Link></div>
+          <div><p>Tell us whether you want to study or to talk to someone. We will point you to the right next step.</p><Link className="btn btn-light" to="/contact"><span>Start a conversation</span></Link></div>
         </div>
       )}
       <div className="wrap footer-grid">
