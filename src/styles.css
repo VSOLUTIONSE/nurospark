@@ -314,6 +314,8 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .steps li p { margin-top: 10px; max-width: 260px; font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
 .areas { background: var(--muted); padding-block: clamp(80px, 10vw, 152px); }
 .areas-grid { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; align-items: start; }
+.areas-list { scrollbar-width: none; }
+.areas-list::-webkit-scrollbar { display: none; }
 .areas-list button { display: block; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--muted-foreground); font-size: clamp(24px, 3vw, 42px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.1; text-align: left; cursor: pointer; transition: color 0.3s, padding 0.45s var(--ease); }
 .areas-list button:hover { color: var(--foreground); }
 .areas-list button[aria-pressed="true"] { color: var(--foreground); padding-left: 16px; }
