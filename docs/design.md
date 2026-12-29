@@ -33,6 +33,9 @@ Each section moves differently: masked line rise on headings, photograph that wi
 ## Imagery
 Use real web photography only, never AI-generated imagery (owner’s latest instruction). Forest: Milan Seitler via Unsplash. Learning: Monstera Production via Pexels. Counselling and group discussion: Tima Miroshnichenko via Pexels. Reflection: Mikhail Nilov via Pexels. Contact: MART PRODUCTION via Pexels. Sources are linked in the footer’s photography credits. Stock scenes do not represent Nurospark’s staff, students or premises. Counsellor portraits and business content remain from nurospark.com.
 
+## Neuro motifs
+Quiet, static linework drawn from two psychology forms sits behind selected sections: a sagittal brain contour and a pyramidal neuron with soma, dendrites, axon and terminal boutons. The shared decorative `NeuroMotif` component in `src/components/neuro.tsx` is `aria-hidden`, non-interactive and non-selectable. Motifs use the semantic `--neuro-line` token on pale surfaces and `--neuro-line-night` on night or green bands, a softer opacity for secondary branches, and solid nodes at the terminal points. They appear in the homepage statement, the pinned methods band, the assessments body and the shared footer closing. Section content layers above them; small screens reposition and crop them. No motion is added, so reduced-motion behaviour is unchanged.
+
 ## Review
 Desktop 1280 and mobile 390 browser checks passed: fonts load as Geist, both entry rows reach their sections, course and counsellor links point to nurospark.com, the statement, pinned band, reveals, questions, hiding header and mobile menu behave, and there is no sideways overflow. Course, counsellor, assessment and contact pages remain on nurospark.com and were not exercised.
 

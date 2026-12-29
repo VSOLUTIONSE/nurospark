@@ -38,6 +38,8 @@
   --hero-scrim-deep: oklch(0.16 0.025 155 / 0.84);
   --hero-scrim-clear: oklch(0.16 0.025 155 / 0.22);
   --hero-scrim-floor: oklch(0.16 0.025 155 / 0.42);
+  --neuro-line: oklch(0.45 0.15 145 / 0.15);
+  --neuro-line-night: oklch(0.88 0.12 130 / 0.14);
   --green-surface: oklch(0.94 0.04 140);
   --green-band: oklch(0.38 0.1 150);
   --pill: 999px;
@@ -165,9 +167,16 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .photo-credits p { max-width: 480px; margin-top: 12px; }
 .photo-credits a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Quiet neuro linework behind selected sections; always decorative and low contrast. */
+.neuro-motif { position: absolute; z-index: 0; pointer-events: none; user-select: none; color: var(--neuro-line); }
+.neuro-motif .soft { opacity: 0.62; }
+.neuro-motif .node { fill: currentColor; stroke: none; }
+.methods .neuro-motif, .band-green .neuro-motif, .band-night .neuro-motif, .footer .neuro-motif { color: var(--neuro-line-night); }
+
 /* Statement */
-.statement { padding-block: clamp(88px, 11vw, 168px); margin-top: 12px; background: var(--green-surface); color: var(--night); }
-.statement-text { max-width: 1120px; font-size: clamp(28px, 4vw, 54px); line-height: 1.16; letter-spacing: -0.035em; font-weight: 300; }
+.statement { position: relative; overflow: hidden; padding-block: clamp(88px, 11vw, 168px); margin-top: 12px; background: var(--green-surface); color: var(--night); }
+.statement .neuro-motif { top: 50%; right: max(-140px, -7vw); width: clamp(330px, 42vw, 600px); translate: 0 -50%; rotate: -7deg; }
+.statement-text { position: relative; z-index: 1; max-width: 1120px; font-size: clamp(28px, 4vw, 54px); line-height: 1.16; letter-spacing: -0.035em; font-weight: 300; }
 
 /* Learn & be heard */
 .duo { padding-top: clamp(64px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1fr); align-items: start; padding-bottom: clamp(88px, 11vw, 168px); }
@@ -184,8 +193,9 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 
 /* How you learn */
 .methods { background: var(--green-band); color: var(--night-foreground); }
-.methods-sticky { padding-block: 80px; }
-.methods-track { padding-inline: var(--pad); }
+.methods-sticky { position: relative; overflow: hidden; padding-block: 80px; }
+.methods .neuro-motif { top: 50%; right: max(-150px, -8vw); width: clamp(360px, 46vw, 660px); translate: 0 -50%; rotate: 5deg; }
+.methods-track { position: relative; z-index: 1; padding-inline: var(--pad); }
 .methods-intro-icon { color: var(--hero-accent); margin-bottom: 28px; }
 .method-icon { display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 28px; border: 1px solid var(--night-border); border-radius: 22px; color: var(--hero-accent); background: color-mix(in oklch, var(--hero-accent) 8%, transparent); transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease); }
 .method:hover .method-icon { background: var(--hero-accent); color: var(--green-band); transform: translateY(-4px); }
@@ -251,7 +261,9 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 /* Assessments */
 .assess { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--green-surface); }
 .assess-photo { min-height: 640px; max-height: 92vh; overflow: hidden; }
-.assess-body { padding: clamp(56px, 7vw, 112px) var(--pad) clamp(56px, 7vw, 112px) clamp(32px, 6vw, 96px); align-self: center; }
+.assess-body { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 112px) var(--pad) clamp(56px, 7vw, 112px) clamp(32px, 6vw, 96px); align-self: center; }
+.assess-body > :not(.neuro-motif) { position: relative; z-index: 1; }
+.assess-body .neuro-motif { right: max(-130px, -8vw); bottom: -110px; width: clamp(310px, 36vw, 520px); rotate: 12deg; }
 .assess-body h2 { font-size: clamp(36px, 4.2vw, 60px); }
 .assess-body > p { margin-top: 28px; max-width: 400px; color: var(--muted-foreground); }
 .assess-links { margin-top: 40px; }
@@ -277,7 +289,9 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 
 /* Footer */
 .footer { background: var(--night); color: var(--night-foreground); overflow: hidden; }
-.closing { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8%; align-items: end; padding-block: clamp(80px, 10vw, 152px) clamp(64px, 7vw, 104px); }
+.closing { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8%; align-items: end; padding-block: clamp(80px, 10vw, 152px) clamp(64px, 7vw, 104px); }
+.closing > :not(.neuro-motif) { position: relative; z-index: 1; }
+.closing .neuro-motif { right: max(-100px, -5vw); bottom: -120px; width: clamp(340px, 42vw, 620px); rotate: -8deg; }
 .closing p { max-width: 360px; margin-bottom: 28px; color: var(--night-dim); }
 .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 40px; border-top: 1px solid var(--night-border); margin-inline: var(--pad); padding-inline: 0; }
 .footer-grid h3 { font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--night-dim); margin-bottom: 18px; }
@@ -571,6 +585,10 @@ li:hover > .row-icon { background: var(--primary); color: var(--background); tra
   .hero-choices a span { grid-column: 1; }
   .hero-choices a i { grid-column: 2; grid-row: 1 / 3; }
   .hero-backdrop { object-position: var(--hero-pos-mobile, var(--hero-pos, 55% center)); }
+  .statement .neuro-motif { right: -160px; top: 38%; width: 380px; }
+  .methods .neuro-motif { right: -180px; width: 430px; }
+  .assess-body .neuro-motif { right: -140px; bottom: -80px; width: 340px; }
+  .closing .neuro-motif { right: -150px; bottom: -80px; width: 380px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -8,6 +8,7 @@ import roomPhoto from "../assets/real-therapy.webp";
 import reflectionPhoto from "../assets/real-reflection.webp";
 import groupPhoto from "../assets/real-group.webp";
 import { Ln, ScrollWords, useReveal } from "../components/site";
+import { NeuroMotif } from "../components/neuro";
 import { counsellorSlug, methods, people } from "../lib/nurospark";
 
 export const Route = createFileRoute("/")({
@@ -264,6 +265,7 @@ function Methods() {
   return (
     <section ref={section} className="methods" data-pin={pin} style={height ? { height } : undefined} aria-labelledby="methods-title">
       <div className="methods-sticky">
+        <NeuroMotif variant="neural" />
         <motion.div ref={track} className="methods-track" style={{ x }}>
           <div className="methods-intro">
             <BookOpen className="methods-intro-icon" size={56} strokeWidth={1.4} aria-hidden="true" />
@@ -304,6 +306,7 @@ function Home() {
       <Hero />
 
       <section className="statement wrap">
+        <NeuroMotif variant="brain" />
         <ScrollWords text="At Nurospark you don’t just learn theory. You learn how to actually help people: to understand human behaviour deeply, practise counselling step by step, and build the confidence to guide others. And when you need support yourself, someone here is ready to listen." />
       </section>
 
@@ -357,6 +360,7 @@ function Home() {
       <section className="assess">
         <div className="assess-photo" data-reveal="clip"><img src={roomPhoto} width={1100} height={1375} loading="lazy" alt="A psychologist and client talking in a counselling room" /></div>
         <div className="assess-body">
+          <NeuroMotif variant="brain" />
           <h2 data-reveal="lines"><Ln>Not sure where</Ln><Ln>to begin?</Ln><Ln><span className="dim">Start with a question.</span></Ln></h2>
           <p>Short assessments can help you reflect on how you are feeling, or on which psychology path may suit you.</p>
           <div className="assess-links" data-reveal="rows">

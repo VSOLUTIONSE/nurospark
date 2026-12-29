@@ -5,6 +5,7 @@ import { ArrowRight, Mail, Phone } from "lucide-react";
 import logo from "../assets/nurospark-logo.png";
 import { contact } from "../lib/nurospark";
 import type { Block } from "../lib/content";
+import { NeuroMotif } from "./neuro";
 
 /** One masked line of a heading; slides up from behind its own baseline. */
 export function Ln({ children }: { children: ReactNode }) {
@@ -116,6 +117,7 @@ export function SiteFooter() {
     <footer className="footer">
       {pathname !== "/contact" && (
         <div className="wrap closing">
+          <NeuroMotif variant="neural" />
           <h2 data-reveal="lines"><Ln>Your next chapter,</Ln><Ln><span className="dim">on your terms.</span></Ln></h2>
           <div><p>Tell us whether you want to study or to talk to someone. We will point you to the right next step.</p><Link className="btn btn-light" to="/contact"><span>Start a conversation</span></Link></div>
         </div>
