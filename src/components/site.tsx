@@ -64,6 +64,7 @@ export function ExpandingPhoto({ src, alt, position = "50% 40%", captions }: { s
 }
 
 const nav = [
+  { label: "Home", to: "/" },
   { label: "Courses", to: "/courses" },
   { label: "Counselling", to: "/counsellors" },
   { label: "Assessments", to: "/assessments" },

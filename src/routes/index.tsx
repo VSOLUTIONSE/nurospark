@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, BookOpen, BriefcaseBusiness, Globe2, MessagesSquare, NotebookPen, Plus, Video, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, BriefcaseBusiness, Globe2, MessagesSquare, NotebookPen, Pause, Play, Plus, Video, type LucideIcon } from "lucide-react";
 import forestPhoto from "../assets/real-forest.webp";
 import learnPhoto from "../assets/real-study.webp";
 import roomPhoto from "../assets/real-therapy.webp";
+import reflectionPhoto from "../assets/real-reflection.webp";
 import groupPhoto from "../assets/real-group.webp";
 import { Ln, ScrollWords, useReveal } from "../components/site";
 import { counsellorSlug, methods, people } from "../lib/nurospark";
@@ -66,6 +67,171 @@ const methodIcons: Record<string, LucideIcon> = {
   "Internship and practice": BriefcaseBusiness,
   "Indian context": Globe2,
 };
+
+type HeroRoute = "/courses" | "/counsellors" | "/assessments" | "/career-assessment";
+type HeroSlide = {
+  id: string;
+  tab: string;
+  lines: [string, string][];
+  copy: string;
+  links: { label: string; to: HeroRoute }[];
+  photo: string;
+  width: number;
+  height: number;
+  pos: string;
+  posMobile: string;
+};
+const HERO_INTERVAL = 6000;
+const heroSlides: HeroSlide[] = [
+  {
+    id: "overview",
+    tab: "Overview",
+    lines: [["Understand", "minds."], ["Change", "lives."]],
+    copy: "Nurospark teaches practical psychology and counselling skills, and connects you with counsellors when you need someone to talk to.",
+    links: [],
+    photo: forestPhoto,
+    width: 1800,
+    height: 1019,
+    pos: "60% center",
+    posMobile: "55% center",
+  },
+  {
+    id: "courses",
+    tab: "Courses",
+    lines: [["Learn", "psychology"], ["you can", "use."]],
+    copy: "Practical psychology and counselling courses, taught live with real case discussions and internship practice.",
+    links: [{ label: "See all courses", to: "/courses" }],
+    photo: learnPhoto,
+    width: 1800,
+    height: 1200,
+    pos: "62% 48%",
+    posMobile: "70% 42%",
+  },
+  {
+    id: "counselling",
+    tab: "Counselling",
+    lines: [["Someone", ""], ["to talk to.", ""]],
+    copy: "Confidential counselling for anxiety, relationships, trauma and whatever else feels heavy, online or in person.",
+    links: [{ label: "Meet the counsellors", to: "/counsellors" }],
+    photo: roomPhoto,
+    width: 1800,
+    height: 1200,
+    pos: "center 42%",
+    posMobile: "50% 38%",
+  },
+  {
+    id: "assessments",
+    tab: "Assessments",
+    lines: [["Start with", ""], ["a question.", ""]],
+    copy: "Short mental health assessments and a free career assessment can help you reflect on how you feel, or find the path that suits you.",
+    links: [
+      { label: "Explore assessments", to: "/assessments" },
+      { label: "Career assessment", to: "/career-assessment" },
+    ],
+    photo: reflectionPhoto,
+    width: 1200,
+    height: 1800,
+    pos: "52% 42%",
+    posMobile: "56% 40%",
+  },
+];
+
+/** Hero loop: full-bleed real photographs with offering-based context, a quiet crossfade and an explicit pause. */
+function Hero() {
+  const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || reduced) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % heroSlides.length), HERO_INTERVAL);
+    return () => window.clearInterval(timer);
+  }, [paused, reduced, index]);
+
+  return (
+    <section className="hero hero-cinematic wrap" aria-label="Your next chapter starts here">
+      <div className="hero-backdrops" aria-hidden="true">
+        {heroSlides.map((slide, i) => (
+          <img
+            key={slide.id}
+            className="hero-backdrop"
+            data-active={i === index}
+            src={slide.photo}
+            width={slide.width}
+            height={slide.height}
+            fetchPriority={i === 0 ? "high" : "auto"}
+            decoding="async"
+            style={{ "--hero-pos": slide.pos, "--hero-pos-mobile": slide.posMobile } as CSSProperties}
+            alt=""
+          />
+        ))}
+      </div>
+      <div className="hero-content">
+        <div className="hero-slides">
+          {heroSlides.map((slide, i) => (
+            <div key={slide.id} className="hero-slide" data-active={i === index} aria-hidden={i !== index}>
+              <h1>
+                {slide.lines.map(([left, right], lineIndex) => (
+                  <Ln key={left}>
+                    {lineIndex === 1 ? (
+                      <span className="dim">{right ? <>{left} <br className="m-br" />{right}</> : left}</span>
+                    ) : right ? (
+                      <>{left} <br className="m-br" />{right}</>
+                    ) : (
+                      left
+                    )}
+                  </Ln>
+                ))}
+              </h1>
+            </div>
+          ))}
+        </div>
+        <div className="hero-foot">
+          <div className="hero-context">
+            <div className="hero-copy-stack">
+              {heroSlides.map((slide, i) => (
+                <div key={slide.id} className="hero-copy" data-active={i === index} aria-hidden={i !== index}>
+                  <p>{slide.copy}</p>
+                  {slide.links.length > 0 && (
+                    <div className="hero-context-links">
+                      {slide.links.map((link) => (
+                        <Link key={link.to} to={link.to} tabIndex={i === index ? undefined : -1}>
+                          <span>{link.label}</span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="hero-controls">
+              <div className="hero-tabs" role="group" aria-label="Choose hero story">
+                {heroSlides.map((slide, i) => (
+                  <button key={slide.id} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>
+                    {slide.tab}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="hero-pause"
+                aria-label={paused ? "Play hero photo loop" : "Pause hero photo loop"}
+                onClick={() => setPaused((current) => !current)}
+              >
+                {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+          <div className="hero-choices">
+            <a href="#learn"><small>Courses</small><span>I want to learn psychology</span><i><ArrowRight size={20} /></i></a>
+            <a href="#counselling"><small>Support</small><span>I’m looking for counselling</span><i><ArrowRight size={20} /></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /** Desktop: the section pins and the panels travel sideways with the scroll. Mobile and reduced motion: a plain swipeable row. */
 function Methods() {
@@ -135,19 +301,7 @@ function Home() {
   useReveal();
   return (
     <main id="main">
-      <section className="hero hero-cinematic wrap" aria-label="Your next chapter starts here">
-        <img className="hero-backdrop" src={forestPhoto} width={1792} height={1008} fetchPriority="high" alt="A sunlit path between tall trees in a real forest" />
-        <div className="hero-content">
-        <h1><Ln>Understand <br className="m-br" />minds.</Ln><Ln><span className="dim">Change <br className="m-br" />lives.</span></Ln></h1>
-        <div className="hero-foot">
-          <p>Nurospark teaches practical psychology and counselling skills, and connects you with counsellors when you need someone to talk to.</p>
-          <div className="hero-choices">
-            <a href="#learn"><small>Courses</small><span>I want to learn psychology</span><i><ArrowRight size={20} /></i></a>
-            <a href="#counselling"><small>Support</small><span>I’m looking for counselling</span><i><ArrowRight size={20} /></i></a>
-          </div>
-        </div>
-        </div>
-      </section>
+      <Hero />
 
       <section className="statement wrap">
         <ScrollWords text="At Nurospark you don’t just learn theory. You learn how to actually help people: to understand human behaviour deeply, practise counselling step by step, and build the confidence to guide others. And when you need support yourself, someone here is ready to listen." />
