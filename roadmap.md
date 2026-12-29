@@ -6,3 +6,4 @@
 - [x] Rebuild Courses, Counsellors, About, Assessments and Contact in the new look. Contact has phone, email and address only, no form (owner's choice).
 - [x] Strengthen typography, round buttons, add an image-backed opening, green sections and premium navigation interactions.
 - [x] Replace all generated scenes with appropriate real photographs sourced from the web.
+- [x] Verify meaningful icons in the teaching section and remove the arrow from the selected “Find your counsellor” button.

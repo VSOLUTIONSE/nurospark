@@ -37,12 +37,11 @@ function Word({ progress, range, children }: { progress: MotionValue<number>; ra
 /** Paragraph whose words darken one by one as the reader scrolls through it. */
 export function ScrollWords({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.45"] });
   const words = text.split(" ");
   return (
     <p ref={ref} className="statement-text">
-      {reduced ? text : words.map((word, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{word}</Word>)}
+      {words.map((word, i) => <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{word}</Word>)}
     </p>
   );
 }

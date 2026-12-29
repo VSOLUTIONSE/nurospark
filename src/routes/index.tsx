@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, BookOpen, BriefcaseBusiness, Globe2, MessagesSquare, NotebookPen, Plus, Video, type LucideIcon } from "lucide-react";
 import forestPhoto from "../assets/real-forest.webp.asset.json";
 import learnPhoto from "../assets/real-study.webp.asset.json";
 import roomPhoto from "../assets/real-therapy.webp.asset.json";
@@ -59,6 +59,14 @@ function Ampersand() {
   return <div ref={ref} className="amp" aria-hidden="true"><motion.span style={{ rotate, y }}>&amp;</motion.span></div>;
 }
 
+const methodIcons: Record<string, LucideIcon> = {
+  "Practical learning": NotebookPen,
+  "Real-life case discussions": MessagesSquare,
+  "Live interactive classes": Video,
+  "Internship and practice": BriefcaseBusiness,
+  "Indian context": Globe2,
+};
+
 /** Desktop: the section pins and the panels travel sideways with the scroll. Mobile and reduced motion: a plain swipeable row. */
 function Methods() {
   const section = useRef<HTMLElement>(null);
@@ -92,10 +100,14 @@ function Methods() {
       <div className="methods-sticky">
         <motion.div ref={track} className="methods-track" style={{ x }}>
           <div className="methods-intro">
+            <BookOpen className="methods-intro-icon" size={56} strokeWidth={1.4} aria-hidden="true" />
             <h2 id="methods-title">We don’t just teach psychology. <span className="dim">We train you to apply it in real life.</span></h2>
             <p>The focus is never only a certificate. It is on making you a capable, confident counsellor.</p>
           </div>
-          {methods.map(([title, text]) => <article className="method" key={title}><h3>{title}</h3><p>{text}</p></article>)}
+          {methods.map(([title, text]) => {
+            const Icon = methodIcons[title] ?? BookOpen;
+            return <article className="method" key={title}><div className="method-heading"><span className="method-icon" aria-hidden="true"><Icon size={38} strokeWidth={1.5} /></span><h3>{title}</h3></div><p>{text}</p></article>;
+          })}
         </motion.div>
         <div className="methods-progress" aria-hidden="true"><motion.i style={{ scaleX: bar }} /></div>
       </div>
@@ -153,7 +165,7 @@ function Home() {
           <h2>Be heard</h2>
           <ul className="rows">{supportRows.map(([label, tag]) => <li key={label}><span>{label}</span><small>{tag}</small></li>)}</ul>
           <p className="duo-note">Confidential sessions, online or in person, on your schedule.</p>
-          <div className="duo-actions"><Link className="btn" to="/counsellors"><span>Find your counsellor</span><ArrowRight size={17} /></Link><Link className="link" to="/contact">Talk to our team about support</Link></div>
+          <div className="duo-actions"><Link className="btn" to="/counsellors"><span>Find your counsellor</span></Link><Link className="link" to="/contact">Talk to our team about support</Link></div>
         </article>
       </section>
 
