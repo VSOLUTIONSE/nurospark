@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
-import roomPhoto from "../assets/real-therapy.webp.asset.json";
+import roomPhoto from "../assets/real-therapy.webp";
 import { Ln, useReveal } from "../components/site";
 import { areas, counsellorSlug, directory, people, sessionFacts as facts } from "../lib/nurospark";
 
@@ -67,7 +67,7 @@ function Counsellors() {
           <p>You do not have to face this alone. Nurospark’s counsellors offer confidential, compassionate guidance, online or in person, on your schedule.</p>
           <div className="split-actions"><a className="btn" href="#directory"><span>Browse counsellors</span></a><Link className="link" to="/contact">Talk to our team first</Link></div>
         </div>
-        <div className="split-photo"><img src={roomPhoto.url} width={1800} height={1200} fetchPriority="high" alt="A psychologist and client talking in a counselling room" /></div>
+        <div className="split-photo"><img src={roomPhoto} width={1800} height={1200} fetchPriority="high" alt="A psychologist and client talking in a counselling room" /></div>
       </section>
 
       <dl className="facts" data-reveal="rows">{facts.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>

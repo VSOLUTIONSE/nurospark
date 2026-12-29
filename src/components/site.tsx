@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Mail, Phone } from "lucide-react";
-import logo from "../assets/nurospark-logo.png.asset.json";
+import logo from "../assets/nurospark-logo.png";
 import { contact } from "../lib/nurospark";
 import type { Block } from "../lib/content";
 
@@ -92,7 +92,7 @@ export function SiteHeader() {
 
   return (
     <header className="header" data-hidden={hidden} data-scrolled={scrolled}>
-      <Link to="/" className="brand" aria-label="Nurospark home"><img src={logo.url} alt="Nurospark" width={1600} height={450} /></Link>
+      <Link to="/" className="brand" aria-label="Nurospark home"><img src={logo} alt="Nurospark" width={1600} height={450} /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "is-active" }}>{item.label}</Link>)}
       </nav>

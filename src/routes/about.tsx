@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import groupPhoto from "../assets/real-group.webp.asset.json";
+import groupPhoto from "../assets/real-group.webp";
 import { ExpandingPhoto, Ln, ScrollWords, useReveal } from "../components/site";
 import { voices } from "../lib/nurospark";
 
@@ -64,7 +64,7 @@ function About() {
           </div>
         </div>
       </section>
-      <ExpandingPhoto src={groupPhoto.url} alt="Adults sharing in a group discussion, shown in a stock photograph" captions={["Learn by doing", "Not just by studying"]} />
+      <ExpandingPhoto src={groupPhoto} alt="Adults sharing in a group discussion, shown in a stock photograph" captions={["Learn by doing", "Not just by studying"]} />
 
       <section className="statement wrap">
         <ScrollWords text="We are committed to making psychology education engaging, practical and impactful. We embrace diversity and value every learner’s unique perspective. Through real-world applications and hands-on experience, we bridge the gap between theory and practice, so you gain the skills to make a meaningful impact." />

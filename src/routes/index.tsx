@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, BookOpen, BriefcaseBusiness, Globe2, MessagesSquare, NotebookPen, Plus, Video, type LucideIcon } from "lucide-react";
-import forestPhoto from "../assets/real-forest.webp.asset.json";
-import learnPhoto from "../assets/real-study.webp.asset.json";
-import roomPhoto from "../assets/real-therapy.webp.asset.json";
-import groupPhoto from "../assets/real-group.webp.asset.json";
+import forestPhoto from "../assets/real-forest.webp";
+import learnPhoto from "../assets/real-study.webp";
+import roomPhoto from "../assets/real-therapy.webp";
+import groupPhoto from "../assets/real-group.webp";
 import { Ln, ScrollWords, useReveal } from "../components/site";
 import { counsellorSlug, methods, people } from "../lib/nurospark";
 
@@ -122,7 +122,7 @@ function QuoteBand() {
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
   return (
     <section ref={ref} className="quote-band">
-      <motion.img style={reduced ? {} : { y }} src={groupPhoto.url} width={1792} height={1008} loading="lazy" alt="Adults sharing in a group discussion, shown in a stock photograph" />
+      <motion.img style={reduced ? {} : { y }} src={groupPhoto} width={1792} height={1008} loading="lazy" alt="Adults sharing in a group discussion, shown in a stock photograph" />
       <figure className="wrap" data-reveal="lines">
         <blockquote><Ln>“Every session felt like</Ln><Ln>a creative journey. Visuals,</Ln><Ln>case-based drawings and</Ln><Ln>infographics made me fall</Ln><Ln>in love with psychology.”</Ln></blockquote>
         <figcaption><span>Nanditha, Tamil Nadu</span><span>Nurospark student</span></figcaption>
@@ -136,7 +136,7 @@ function Home() {
   return (
     <main id="main">
       <section className="hero hero-cinematic wrap" aria-label="Your next chapter starts here">
-        <img className="hero-backdrop" src={forestPhoto.url} width={1792} height={1008} fetchPriority="high" alt="A sunlit path between tall trees in a real forest" />
+        <img className="hero-backdrop" src={forestPhoto} width={1792} height={1008} fetchPriority="high" alt="A sunlit path between tall trees in a real forest" />
         <div className="hero-content">
         <h1><Ln>Understand <br className="m-br" />minds.</Ln><Ln><span className="dim">Change <br className="m-br" />lives.</span></Ln></h1>
         <div className="hero-foot">
@@ -172,7 +172,7 @@ function Home() {
       <Methods />
 
       <section id="curriculum" className="curriculum wrap">
-        <div className="curriculum-photo" data-reveal="clip"><img src={learnPhoto.url} width={1800} height={1200} loading="lazy" alt="Students taking notes and studying together at a table" /></div>
+        <div className="curriculum-photo" data-reveal="clip"><img src={learnPhoto} width={1800} height={1200} loading="lazy" alt="Students taking notes and studying together at a table" /></div>
         <div className="curriculum-body">
           <h2 data-reveal="lines"><Ln>From basics</Ln><Ln>to advanced</Ln><Ln><span className="dim">counselling skills.</span></Ln></h2>
           <ol className="modules" data-reveal="rows">{modules.map((module) => <li key={module}><span>{module}</span><Plus size={16} aria-hidden="true" /></li>)}</ol>
@@ -201,7 +201,7 @@ function Home() {
       </section>
 
       <section className="assess">
-        <div className="assess-photo" data-reveal="clip"><img src={roomPhoto.url} width={1100} height={1375} loading="lazy" alt="A psychologist and client talking in a counselling room" /></div>
+        <div className="assess-photo" data-reveal="clip"><img src={roomPhoto} width={1100} height={1375} loading="lazy" alt="A psychologist and client talking in a counselling room" /></div>
         <div className="assess-body">
           <h2 data-reveal="lines"><Ln>Not sure where</Ln><Ln>to begin?</Ln><Ln><span className="dim">Start with a question.</span></Ln></h2>
           <p>Short assessments can help you reflect on how you are feeling, or on which psychology path may suit you.</p>

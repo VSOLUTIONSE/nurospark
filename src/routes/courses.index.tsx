@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import coursesPhoto from "../assets/real-study.webp.asset.json";
+import coursesPhoto from "../assets/real-study.webp";
 import { ExpandingPhoto, Ln, ScrollWords, useReveal } from "../components/site";
 import { courseGroups, methods } from "../lib/nurospark";
 
@@ -31,7 +31,7 @@ function Courses() {
           </nav>
         </div>
       </section>
-      <ExpandingPhoto src={coursesPhoto.url} position="50% 45%" alt="Students collaborating on an assignment at a table" />
+      <ExpandingPhoto src={coursesPhoto} position="50% 45%" alt="Students collaborating on an assignment at a table" />
 
       <section className="catalog wrap" aria-label="All courses">
         {courseGroups.map((group) => (

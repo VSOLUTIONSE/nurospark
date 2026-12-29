@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import contactPhoto from "../assets/real-contact.webp.asset.json";
+import contactPhoto from "../assets/real-contact.webp";
 import { Ln, useReveal } from "../components/site";
 import { contact } from "../lib/nurospark";
 
@@ -35,7 +35,7 @@ function Contact() {
       </section>
 
       <section className="contact-grid wrap band-green">
-        <div className="curriculum-photo" data-reveal="clip"><img src={contactPhoto.url} width={1100} height={1375} loading="lazy" alt="A customer support professional wearing a headset" /></div>
+        <div className="curriculum-photo" data-reveal="clip"><img src={contactPhoto} width={1100} height={1375} loading="lazy" alt="A customer support professional wearing a headset" /></div>
         <div>
           <dl className="deflist" data-reveal="rows">
             <div><dt>Visit</dt><dd>{contact.address[0]}<br />{contact.address[1]}<br /><a className="link" href={contact.map}>Open in Google Maps</a></dd></div>

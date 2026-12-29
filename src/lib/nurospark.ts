@@ -1,6 +1,6 @@
-import kriti from "../assets/kriti-kamal.jpeg.asset.json";
-import varnica from "../assets/varnica-kotnala-singh.jpg.asset.json";
-import manish from "../assets/manish-arora.jpg.asset.json";
+import kriti from "../assets/kriti-kamal.jpeg";
+import varnica from "../assets/varnica-kotnala-singh.jpg";
+import manish from "../assets/manish-arora.jpg";
 
 /** Nurospark's existing site: enrolment, profiles, bookings and tests still live there. */
 export const site = "https://www.nurospark.com";
@@ -63,9 +63,9 @@ export const methods: [string, string][] = [
 ];
 
 export const people = [
-  { name: "Kriti Kamal", role: "Counselling Psychologist", meta: "10 yrs · Hindi, English, Punjabi", focus: "Relationship and couple counselling, emotional wellness and personal growth", src: kriti.url, pos: "50% 20%", old: "kriti-kamal-counselling-psychologist" },
-  { name: "Varnica Kotnala Singh", role: "Clinical Psychologist", meta: "7 yrs · Hindi, English", focus: "CBT, trauma therapy, child development and adolescent mental health", src: varnica.url, pos: "50% 20%", old: "mrs-varnica-kotnala-singh-clinical-psychologist" },
-  { name: "Manish Arora", role: "Trauma & PTSD Specialist", meta: "10 yrs · Hindi, English", focus: "Trauma recovery, panic disorders, anxiety and emotional regulation", src: manish.url, pos: "50% 15%", old: "manish-arora-trauma-ptsd-specialist-emdr-practitioner" },
+  { name: "Kriti Kamal", role: "Counselling Psychologist", meta: "10 yrs · Hindi, English, Punjabi", focus: "Relationship and couple counselling, emotional wellness and personal growth", src: kriti, pos: "50% 20%", old: "kriti-kamal-counselling-psychologist" },
+  { name: "Varnica Kotnala Singh", role: "Clinical Psychologist", meta: "7 yrs · Hindi, English", focus: "CBT, trauma therapy, child development and adolescent mental health", src: varnica, pos: "50% 20%", old: "mrs-varnica-kotnala-singh-clinical-psychologist" },
+  { name: "Manish Arora", role: "Trauma & PTSD Specialist", meta: "10 yrs · Hindi, English", focus: "Trauma recovery, panic disorders, anxiety and emotional regulation", src: manish, pos: "50% 15%", old: "manish-arora-trauma-ptsd-specialist-emdr-practitioner" },
 ];
 
 /** [name, role, experience and languages, focus, profile address on nurospark.com if known] */
