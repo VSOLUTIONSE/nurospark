@@ -17,7 +17,7 @@
 }
 
 /* Reference-led Geist family, strengthened to 600 display at the owner's request.
-   Geist 400 text, Geist Mono data labels, and an image-backed two-tone opening. */
+   Geist 400 text, Geist 500 sentence-case labels, and an image-backed two-tone opening. */
 :root {
   --background: oklch(0.988 0.003 120);
   --foreground: oklch(0.19 0.012 150);
@@ -38,6 +38,7 @@
   --green-surface: oklch(0.94 0.04 140);
   --green-band: oklch(0.38 0.1 150);
   --pill: 999px;
+  --font-label: "Geist", ui-sans-serif, system-ui, sans-serif;
   --radius: 0.5rem;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --pad: clamp(20px, 3.75vw, 56px);
@@ -54,7 +55,7 @@ ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-weight: 600; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+small { font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--muted-foreground); }
 .wrap { padding-inline: var(--pad); }
 .dim { color: var(--dim); }
 h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.045em; }
@@ -124,7 +125,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .hero-media { animation: settle 1.2s var(--ease) 0.6s both; }
 .hero-media-frame { position: relative; overflow: hidden; height: min(86vh, 56.25vw); min-height: 320px; }
 .hero-media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 30%; transform-origin: center; }
-.hero-media-caption { position: absolute; inset: auto 8% 28px 8%; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--night-foreground); }
+.hero-media-caption { position: absolute; inset: auto 8% 28px 8%; display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--night-foreground); }
 @keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
 @keyframes settle { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
 @keyframes forest-arrive { from { transform: scale(1.08); } to { transform: scale(1); } }
@@ -195,7 +196,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .modules li:hover { padding-left: 14px; color: var(--primary); }
 .modules li:hover svg { transform: rotate(90deg); }
 .audiences { margin-top: 56px; }
-.audiences h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+.audiences h3 { font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--muted-foreground); }
 .audiences dl { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
 .audiences dt { font-size: 18px; letter-spacing: -0.03em; }
 .audiences dd { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--muted-foreground); }
@@ -207,7 +208,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .quote-band::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
 .quote-band figure { position: relative; z-index: 1; width: 100%; }
 .quote-band blockquote { font-size: clamp(30px, 5vw, 76px); font-weight: 300; line-height: 1.04; letter-spacing: -0.045em; }
-.quote-band figcaption { margin-top: 36px; display: flex; gap: 28px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.quote-band figcaption { margin-top: 36px; display: flex; gap: 28px; font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; }
 .quote-band figcaption span + span { opacity: 0.6; }
 
 /* Team */
@@ -255,12 +256,12 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .closing { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8%; align-items: end; padding-block: clamp(80px, 10vw, 152px) clamp(64px, 7vw, 104px); }
 .closing p { max-width: 360px; margin-bottom: 28px; color: var(--night-dim); }
 .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 40px; border-top: 1px solid var(--night-border); margin-inline: var(--pad); padding-inline: 0; }
-.footer-grid h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--night-dim); margin-bottom: 18px; }
+.footer-grid h3 { font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--night-dim); margin-bottom: 18px; }
 .footer-grid a { display: flex; align-items: center; gap: 9px; width: fit-content; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 10px; transition: opacity 0.3s; }
 .footer-grid a:hover { opacity: 0.6; }
 .footer-grid p { margin-top: 14px; font-size: 14px; color: var(--night-dim); }
 .wordmark { margin-top: clamp(48px, 6vw, 96px); padding-inline: var(--pad); font-size: 21.6vw; font-weight: 300; line-height: 0.82; letter-spacing: -0.06em; white-space: nowrap; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--night-dim); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px; font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--night-dim); }
 
 /* Inner pages */
 
@@ -288,7 +289,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .deflist dd .link { margin-top: 12px; color: var(--foreground); }
 .band-night .deflist > div { border-color: var(--night-border); }
 .band-night .deflist dd { color: var(--night-dim); }
-.credit { margin-top: 36px; display: flex; gap: 28px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.credit { margin-top: 36px; display: flex; gap: 28px; font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; }
 .credit span + span { color: var(--muted-foreground); }
 
 /* Courses */
@@ -345,7 +346,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
 .voices-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .voices-row figure { flex: 0 0 min(440px, 80vw); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 260px; padding-top: 20px; border-top: 1px solid var(--foreground); }
 .voices-row blockquote { font-size: 20px; line-height: 1.36; letter-spacing: -0.02em; }
-.voices-row figcaption { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.voices-row figcaption { font-family: var(--font-label); font-size: 13px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--muted-foreground); }
 
 /* Assessments */
 .tests { padding-bottom: clamp(80px, 10vw, 152px); scroll-margin-top: 72px; }
@@ -431,7 +432,7 @@ h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.
   .m-br { display: inline; }
   .hero-choices { grid-template-columns: 1fr; gap: 0; }
   .hero-media-frame { height: 62vh; }
-  .hero-media-caption { inset: auto 9% 20px 9%; font-size: 10px; }
+  .hero-media-caption { inset: auto 9% 20px 9%; font-size: 13px; flex-wrap: wrap; gap: 6px 16px; }
   .people { grid-template-columns: 1fr; gap: 40px; }
   .audiences dl { grid-template-columns: 1fr; }
   .rows li { flex-direction: column; gap: 4px; }
