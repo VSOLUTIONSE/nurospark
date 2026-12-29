@@ -13,7 +13,8 @@ export default defineConfig({
       // Use the custom SSR error wrapper in src/server.ts.
       server: { entry: "server" },
     }),
-    nitro({ preset: "node-server" }),
+    // Nitro auto-selects the "vercel" preset on Vercel and node-server elsewhere.
+    nitro(),
     react(),
   ],
   css: {
